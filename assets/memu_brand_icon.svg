@@ -1,0 +1,14 @@
+<svg width="240" height="240" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="memu-logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5054B5"/>
+      <stop offset="100%" stop-color="#9094FA"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="55" fill="none" stroke="url(#memu-logo-grad)" stroke-width="1.5" opacity="0.3"/>
+  <g opacity="0.85">
+    <circle cx="45" cy="74" r="25" fill="url(#memu-logo-grad)"/>
+    <circle cx="75" cy="74" r="25" fill="url(#memu-logo-grad)"/>
+    <circle cx="60" cy="47" r="25" fill="url(#memu-logo-grad)"/>
+  </g>
+</svg>

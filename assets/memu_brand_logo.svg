@@ -1,0 +1,32 @@
+<svg width="450" height="140" viewBox="0 0 450 140" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="memu-logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5054B5"/>
+      <stop offset="100%" stop-color="#9094FA"/>
+    </linearGradient>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,500&amp;display=swap');
+      .wordmark {
+        font-family: 'Newsreader', 'Georgia', 'Times New Roman', serif;
+        font-size: 64px;
+        font-weight: 500;
+        font-style: italic;
+        letter-spacing: -0.03em;
+        fill: #111827;
+      }
+    </style>
+  </defs>
+
+  <!-- Logo Mark (Icon) -->
+  <g transform="translate(10, 10)">
+    <circle cx="60" cy="60" r="55" fill="none" stroke="url(#memu-logo-grad)" stroke-width="1.5" opacity="0.3"/>
+    <g opacity="0.85">
+      <circle cx="45" cy="74" r="25" fill="url(#memu-logo-grad)"/>
+      <circle cx="75" cy="74" r="25" fill="url(#memu-logo-grad)"/>
+      <circle cx="60" cy="47" r="25" fill="url(#memu-logo-grad)"/>
+    </g>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="160" y="86" class="wordmark">memu</text>
+</svg>

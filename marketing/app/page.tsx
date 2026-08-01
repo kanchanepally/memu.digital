@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { HeroCycler } from '@/components/HeroCycler';
 import {
   MarkLens,
   MarkWalls,
@@ -14,17 +13,8 @@ import {
 
 export const metadata = {
   title: 'Memu — Intelligence without surveillance',
-  description: 'One private mind across every part of your life — and each part stays its own world. The whole picture, without the pile.',
+  description: "A private chief of staff for your household, your work, and what you're building — each in its own world, on hardware you choose.",
 };
-
-const TABLE_ROWS: [string, string, string][] = [
-  ['Sees your real identity', "Yes — that's how it works", 'No — never, by design'],
-  ['Holds your whole life', 'In one merged profile, on their servers', 'As separate worlds, on hardware you choose'],
-  ['The cross-life view', 'Their merge, permanent, theirs to keep', 'Your lens, on demand, yours alone'],
-  ['Compounds over time', 'Within its limits', 'Every interaction, and it stays yours'],
-  ['Keeps your contexts unmixed', 'No — one pile is the point', 'Yes — the walls are the point'],
-  ['Acts on your behalf', 'Increasingly', 'Yes — and shows you everything it did'],
-];
 
 export default function Home() {
   return (
@@ -38,27 +28,20 @@ export default function Home() {
             Private Beta
           </span>
           <h1 className="hero-title">
-            Your private<br />
-            <em>chief of staff</em>.
+            Run every part of your life.<br />
+            <em>Keep every part its own.</em>
           </h1>
-          <div style={{ marginBottom: 36 }}>
-            <HeroCycler />
-          </div>
-          <p className="hero-subtitle">
-            One private mind across every part of your life — and each part stays its own world.
+          <p className="hero-subtitle" style={{ maxWidth: 680, marginTop: 24, fontSize: '1.25rem' }}>
+            Memu is a private chief of staff for your household, your work, and whatever you&rsquo;re building on the side — each in its own world, with its own memory, on hardware you choose.
           </p>
-          <div className="btn-group">
+          <div className="btn-group" style={{ marginTop: 32 }}>
             <a href="https://tally.so/r/ODDZvA" target="_blank" rel="noopener noreferrer" className="btn btn-primary">
               Get Early Access →
             </a>
-            <Link href="/how" className="btn btn-secondary">
-              See how it works
-            </Link>
+            <a href="#tuesday" className="btn btn-secondary">
+              See a day with Memu
+            </a>
           </div>
-          <p className="prose-serif" style={{ fontSize: 15, fontStyle: 'italic', marginTop: 36, color: 'var(--text-3)', maxWidth: 560 }}>
-            Memu (మేము) means <em className="dim" style={{ color: 'var(--text-2)', fontWeight: 500 }}>&ldquo;we&rdquo;</em> in Telugu.
-            Built by a parent who got tired of being his family&rsquo;s middleware — and realised the problem was bigger than one family.
-          </p>
 
           <div className="hero-mark">
             <MarkLens size={220} color="var(--brand)" />
@@ -71,13 +54,10 @@ export default function Home() {
         <div className="container-narrow">
           <div className="eyebrow">The problem</div>
           <p className="prose-serif">
-            Every big assistant is racing to the same place: <strong>remember everything, anticipate, act on your behalf.</strong> It&rsquo;s genuinely useful. But there&rsquo;s a catch nobody says out loud.
+            Every big assistant is racing to the same place: remember everything about you, anticipate, act on your behalf. Genuinely useful — and it works by piling your entire life into one profile on their servers. Your work, your family, your private worries: one merged record, theirs to hold, theirs to learn from, theirs to lose.
           </p>
           <p className="prose-serif">
-            To do it, they pile your entire life into one context, under one account, on their servers. Your work and your family and your private worries — one undifferentiated profile, <strong>theirs to hold, theirs to learn from, theirs to lose.</strong>
-          </p>
-          <p className="prose-serif">
-            You feel the cost of this without naming it. It&rsquo;s why you&rsquo;d never put a confidential work thought in the same thread as your kid&rsquo;s schedule. Why a researcher can&rsquo;t paste interview notes into a chatbot. Why something in you hesitates before handing over the complete, annotated map of your family&rsquo;s life.
+            You already feel this. It&rsquo;s why you&rsquo;d never paste a confidential work thought into the same thread as your kid&rsquo;s schedule. Why something in you hesitates before handing over the full, annotated map of your life.
           </p>
           <div className="pull-quote">
             That hesitation is correct.<br />
@@ -86,16 +66,19 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ─── A different shape — 3 cards ─── */}
+      {/* ─── The Shape ─── */}
       <section className="section">
         <div className="container">
-          <div style={{ marginBottom: 56, maxWidth: 640 }}>
-            <div className="eyebrow">A different shape</div>
+          <div style={{ marginBottom: 48, maxWidth: 640 }}>
+            <div className="eyebrow">The shape</div>
             <h2 className="section-title">
-              Your life isn&rsquo;t<br />one pile.
+              Your life isn&rsquo;t<br />one pile. It&rsquo;s worlds.
             </h2>
             <p className="section-lede">
-              It&rsquo;s separate worlds. Memu treats them that way — and gives you a lens to see across.
+              Your household. Your work. The venture. The research. Memu gives each one its own world — its own memory, its own boundary, walls built into the architecture rather than promised in a policy. One mind runs in all of them; nothing bleeds between them.
+            </p>
+            <p className="section-lede" style={{ marginTop: 16 }}>
+              And because every world is yours, you&rsquo;re the one who gets the view across: ask &ldquo;what does my week actually look like&rdquo; and Memu assembles it — a lens you pick up, never a pile someone else keeps.
             </p>
           </div>
 
@@ -104,42 +87,97 @@ export default function Home() {
               <div className="card-mark"><MarkWalls size={64} color="var(--brand)" /></div>
               <h3 className="card-title">Separate worlds.</h3>
               <p className="card-body">
-                Each collective — household, work, a venture, a research project — has its own memory and its own boundary. They can&rsquo;t bleed into each other. The separation is built into the architecture, not promised in a policy.
+                Each world has its own memory and boundary. They can&rsquo;t bleed into each other. The separation is built into the architecture, not promised in a policy.
               </p>
             </div>
             <div className="card">
               <div className="card-mark"><MarkEngine size={64} color="var(--brand)" /></div>
               <h3 className="card-title">One engine, pointed wherever you need it.</h3>
               <p className="card-body">
-                The same intelligence runs in every collective. Point it at family logistics, fieldwork, or quarterly portfolio. You&rsquo;re not buying four apps — you&rsquo;re getting one mind that adapts to each part of your life, and keeps each part to itself.
+                The same intelligence runs in every world. Point it at family logistics, fieldwork, or quarterly portfolio. One mind that adapts to each part of your life.
               </p>
             </div>
             <div className="card">
               <div className="card-mark"><MarkThread size={64} color="var(--brand)" /></div>
               <h3 className="card-title">You are the thread.</h3>
               <p className="card-body">
-                You can look across all your collectives, because you own all of them. Ask &ldquo;what does my week actually look like&rdquo; and Memu assembles the answer. A lens you pick up — never a pile someone else keeps.
+                You can look across all your worlds, because you own all of them. Ask &ldquo;what does my week actually look like&rdquo; and Memu assembles the answer.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ─── Privacy split ─── */}
-      <section className="section section-tint">
+      {/* ─── A Tuesday ─── */}
+      <section className="section section-tint" id="tuesday">
+        <div className="container">
+          <div style={{ marginBottom: 56, maxWidth: 640 }}>
+            <div className="eyebrow">A Tuesday</div>
+            <h2 className="section-title">
+              What living with it<br />looks like.
+            </h2>
+          </div>
+
+          <div className="grid-2" style={{ gap: 24 }}>
+            <div className="card" style={{ padding: '36px 32px' }}>
+              <div className="mono" style={{ color: 'var(--brand)', fontWeight: 600, fontSize: '1.125rem', marginBottom: 8 }}>7:02</div>
+              <p className="card-body" style={{ fontSize: '1rem', color: 'var(--text)' }}>
+                The Brief is waiting: bins tonight, the car&rsquo;s MOT booked for Friday, your daughter&rsquo;s spelling test Thursday, and the one thing your side project needs this week. Four worlds, one glance, nothing leaked between them.
+              </p>
+            </div>
+
+            <div className="card" style={{ padding: '36px 32px' }}>
+              <div className="mono" style={{ color: 'var(--brand)', fontWeight: 600, fontSize: '1.125rem', marginBottom: 8 }}>8:40</div>
+              <p className="card-body" style={{ fontSize: '1rem', color: 'var(--text)' }}>
+                You talk at it while making coffee — the plumber&rsquo;s quote, a half-idea for the venture, &ldquo;we&rsquo;re out of cumin.&rdquo; Memu files each in the right world. The cumin lands on the meal workbench; the half-idea opens a space of its own without you asking.
+              </p>
+            </div>
+
+            <div className="card" style={{ padding: '36px 32px' }}>
+              <div className="mono" style={{ color: 'var(--brand)', fontWeight: 600, fontSize: '1.125rem', marginBottom: 8 }}>Thursday, every Thursday</div>
+              <p className="card-body" style={{ fontSize: '1rem', color: 'var(--text)' }}>
+                Rhythms carry what recurs — the bins, the spellings, the renewal that used to live in one parent&rsquo;s head. Nobody is the family&rsquo;s memory anymore. The family has one.
+              </p>
+            </div>
+
+            <div className="card" style={{ padding: '36px 32px' }}>
+              <div className="mono" style={{ color: 'var(--brand)', fontWeight: 600, fontSize: '1.125rem', marginBottom: 8 }}>The boat you&rsquo;re saving for</div>
+              <p className="card-body" style={{ fontSize: '1rem', color: 'var(--text)' }}>
+                That&rsquo;s a pursuit: opened months ago, steered when there&rsquo;s news, parked when life intervenes, closed with a decision. Memu holds the thread so Tuesday-you doesn&rsquo;t have to re-find it.
+              </p>
+            </div>
+
+            <div className="card" style={{ padding: '36px 32px', gridColumn: '1 / -1' }}>
+              <div className="mono" style={{ color: 'var(--brand)', fontWeight: 600, fontSize: '1.125rem', marginBottom: 8 }}>2 a.m.</div>
+              <p className="card-body" style={{ fontSize: '1rem', color: 'var(--text)' }}>
+                Night Shift tidies: files the strays, notices the pattern, drafts tomorrow&rsquo;s Brief. You wake to a house that already knows what today is.
+              </p>
+            </div>
+          </div>
+
+          <p className="prose-serif" style={{ marginTop: 40, fontSize: '1.125rem', fontStyle: 'italic', textAlign: 'center', color: 'var(--text-2)' }}>
+            Each world comes furnished for its work — the household&rsquo;s meal workbench, the founder&rsquo;s decision log, the researcher&rsquo;s reading desk. Same mind, different rooms.
+          </p>
+        </div>
+      </section>
+
+      {/* ─── Proof ─── */}
+      <section className="section">
         <div className="container">
           <div className="grid-2" style={{ alignItems: 'center', gap: 60 }}>
             <div>
-              <div className="eyebrow">How it stays private</div>
+              <div className="eyebrow">Proof</div>
               <h2 className="section-title">
-                Show your work.<br />Don&rsquo;t show <em>yours</em>.
+                Show the work.<br />Never show <em>yours</em>.
               </h2>
               <p className="prose-serif" style={{ fontSize: '1.125rem' }}>
-                Before anything reaches an external AI, Memu replaces your names, your family, your places, your specifics with anonymous labels. The AI reasons brilliantly over the structure of your life. <strong>It never learns whose life it is.</strong>
+                Before anything reaches an external AI, Memu swaps your names, your family, your places for anonymous labels. The model reasons over the structure of your life and never learns whose life it is. And you don&rsquo;t take that on faith: the Ledger shows every query, every action, every time. Most products ask for trust. Memu shows receipts.
               </p>
-              <p className="prose-serif" style={{ fontSize: '1.125rem' }}>
-                And you don&rsquo;t have to take that on faith. The <strong>Privacy Ledger</strong> shows you exactly what was sent — every query, every time. Most products ask you to trust them. Memu shows you the receipts.
-              </p>
+              <div style={{ marginTop: 28 }}>
+                <Link href="/privacy" className="btn btn-secondary">
+                  How the privacy works →
+                </Link>
+              </div>
             </div>
             <div style={{ padding: 32, background: 'var(--surface)', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', boxShadow: 'var(--shadow-card)', position: 'relative' }}>
               <div style={{ position: 'relative', width: '100%', minHeight: 240, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -152,78 +190,40 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ─── Family & Sovereignty — 2 cards ─── */}
-      <section className="section">
+      {/* ─── Sovereignty ─── */}
+      <section className="section section-tint">
         <div className="container">
-          <div style={{ marginBottom: 56, maxWidth: 640 }}>
-            <div className="eyebrow">Family · Sovereignty</div>
-            <h2 className="section-title">
-              Started at home.<br />Belongs to <em>you</em>.
-            </h2>
-          </div>
-
-          <div className="grid-2">
-            <div className="card" style={{ padding: '44px 40px' }}>
-              <div className="card-mark"><MarkFamily size={72} color="var(--brand)" /></div>
-              <h3 className="card-title" style={{ fontSize: '1.875rem' }}>
-                Family is where it started — not where it stops.
-              </h3>
-              <p className="card-body">
-                Memu began as a household chief of staff. Shared logistics that stop living in one parent&rsquo;s head. Each family member with their own private space. Children with age-appropriate guardrails. The family layer building naturally from individuals rather than imposed on them.
-              </p>
-              <p className="card-body">
-                But the architecture that makes a family work is the same that makes a founder work. Or a researcher. Or anyone running more than one world at once.
-              </p>
+          <div className="grid-2" style={{ alignItems: 'center', gap: 60 }}>
+            <div style={{ padding: 36, background: 'var(--surface)', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', boxShadow: 'var(--shadow-card)' }}>
+              <MarkSovereign size={80} color="var(--brand)" />
             </div>
-            <div className="card" style={{ padding: '44px 40px' }}>
-              <div className="card-mark"><MarkSovereign size={72} color="var(--brand)" /></div>
-              <h3 className="card-title" style={{ fontSize: '1.875rem' }}>
-                Your data. Your hardware. Your call.
-              </h3>
-              <p className="card-body">
-                Run Memu in our cloud, on your own server, or on a box in your home. Your data doesn&rsquo;t touch our servers unless you choose that.
+            <div>
+              <div className="eyebrow">Sovereignty</div>
+              <h2 className="section-title">
+                Your data. Your hardware.<br />Your call.
+              </h2>
+              <p className="prose-serif" style={{ fontSize: '1.125rem' }}>
+                Run Memu in our cloud, on your own server, or on a box in your home. And when someone starts a new chapter — a grown child, a closed venture — their context leaves with them. The engine stays. The understanding goes with the person it belongs to.
               </p>
-              <p className="card-body">
-                And it&rsquo;s yours to take. When you leave, when someone in your family starts a new chapter, the context travels with the person it belongs to. The AI stays behind. The understanding goes with you.
-              </p>
+              <div style={{ marginTop: 28 }}>
+                <Link href="/self-host" className="btn btn-secondary">
+                  Three ways to run it →
+                </Link>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ─── Comparison ─── */}
-      <section className="section section-tint">
-        <div className="container">
-          <div style={{ marginBottom: 48, maxWidth: 720 }}>
-            <div className="eyebrow">The difference</div>
-            <h2 className="section-title">
-              Not a chatbot.<br />Not a folder.
-            </h2>
-            <p className="section-lede">
-              A chief of staff that anticipates, never acts behind your back, and never owns your context.
-            </p>
+      {/* ─── Founder quote ─── */}
+      <section className="section">
+        <div className="container-narrow text-center">
+          <div className="pull-quote" style={{ borderLeft: 'none', paddingLeft: 0, fontStyle: 'italic', fontSize: '1.5rem', lineHeight: 1.4 }}>
+            &ldquo;I was the one who remembered everything for my family. I didn&rsquo;t want to fix that by handing our life to a data company — so I built the other thing.&rdquo;
           </div>
-
-          <div className="comparison-table-wrap">
-            <table className="comparison-table">
-              <thead>
-                <tr>
-                  <th></th>
-                  <th>A general AI assistant</th>
-                  <th className="memu-col">Memu</th>
-                </tr>
-              </thead>
-              <tbody>
-                {TABLE_ROWS.map(([f, o, m]) => (
-                  <tr key={f}>
-                    <td className="row-label">{f}</td>
-                    <td>{o}</td>
-                    <td className="memu-col">{m}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <p style={{ marginTop: 24, fontSize: '1.125rem', color: 'var(--text-2)' }}>
+            <strong>— Hareesh, founder</strong> · <Link href="/story" style={{ color: 'var(--brand)', textDecoration: 'underline' }}>the longer story →</Link>
+          </p>
         </div>
       </section>
 
@@ -236,16 +236,10 @@ export default function Home() {
           <h2 className="section-title" style={{ fontSize: 'clamp(2.5rem, 6vw, 4rem)', margin: '0 auto 18px', maxWidth: 720 }}>
             The whole picture.<br />Without the <em>pile</em>.
           </h2>
-          <p className="section-lede" style={{ margin: '0 auto 36px' }}>
-            A private chief of staff that earns trust by showing its work — every query, every action, every time.
-          </p>
-          <div className="btn-group" style={{ justifyContent: 'center' }}>
+          <div className="btn-group" style={{ justifyContent: 'center', marginTop: 32 }}>
             <a href="https://tally.so/r/ODDZvA" target="_blank" rel="noopener noreferrer" className="btn btn-primary">
               Get Early Access →
             </a>
-            <Link href="/platform" className="btn btn-secondary">
-              See the platform
-            </Link>
           </div>
         </div>
       </section>
