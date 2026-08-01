@@ -26,8 +26,23 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Memu | Your family, your network.",
-  description: "The operating system for your family's intelligence. Protect your data with an anonymous digital twin.",
+  title: "Memu — Intelligence without surveillance",
+  description: "A private chief of staff for your household, your work, and what you're building — each in its own world, on hardware you choose.",
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/icon.png', type: 'image/png' },
+    ],
+    apple: [
+      { url: '/apple-icon.png', sizes: '180x180', type: 'image/png' },
+    ],
+  },
+  openGraph: {
+    title: "Memu — Intelligence without surveillance",
+    description: "A private chief of staff for your household, your work, and what you're building — each in its own world, on hardware you choose.",
+    images: ['/brand/memu-lockup.png'],
+  },
 };
 
 export default function RootLayout({

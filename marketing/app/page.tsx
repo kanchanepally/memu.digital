@@ -219,7 +219,7 @@ export default function Home() {
       <section className="section">
         <div className="container-narrow text-center">
           <div className="pull-quote" style={{ borderLeft: 'none', paddingLeft: 0, fontStyle: 'italic', fontSize: '1.5rem', lineHeight: 1.4 }}>
-            &ldquo;I was the one who remembered everything for my family. I didn&rsquo;t want to fix that by handing our life to a data company — so I built the other thing.&rdquo;
+            &ldquo;I built Memu, in part, because I watched the mental load being carried from the easier side — and knew a family&rsquo;s memory shouldn&rsquo;t belong to a data company.&rdquo;
           </div>
           <p style={{ marginTop: 24, fontSize: '1.125rem', color: 'var(--text-2)' }}>
             <strong>— Hareesh, founder</strong> · <Link href="/story" style={{ color: 'var(--brand)', textDecoration: 'underline' }}>the longer story →</Link>
