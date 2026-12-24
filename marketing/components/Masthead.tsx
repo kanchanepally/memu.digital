@@ -18,9 +18,11 @@ export function Masthead() {
   return (
     <header className="masthead">
       <div className="masthead-inner">
-        <Link href="/" onClick={() => setIsOpen(false)}>
+        {/* A plain link: the front page is a plain file (public/home.html), so the browser loads it whole. */}
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+        <a href="/" onClick={() => setIsOpen(false)}>
           <LogoLockup size={28} />
-        </Link>
+        </a>
 
         <nav className="nav-links">
           {links.map(l => (
@@ -28,6 +30,8 @@ export function Masthead() {
               {l.label}
             </Link>
           ))}
+          {/* The demo is a plain page too (public/care), so a plain link. */}
+          <a href="/care" className="nav-link">Demo</a>
         </nav>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
@@ -78,6 +82,7 @@ export function Masthead() {
               {l.label}
             </Link>
           ))}
+          <a href="/care" className="nav-link-mobile" onClick={() => setIsOpen(false)}>Demo</a>
           <div style={{ paddingTop: 16 }}>
             <ThemeToggle />
           </div>

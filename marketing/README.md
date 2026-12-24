@@ -1,3 +1,23 @@
+# memu.digital
+
+The public site. A Next.js app (`app/`) plus two plain pages in `public/`.
+
+## The front page and the care demo
+
+- `/` shows `public/home.html`: the front page, one file, no build step.
+- `/care` shows `public/care/index.html`: the care demo. Its privacy note is `public/care/privacy.html`.
+- Both use the fonts in `public/fonts/` and ask nothing of any other site. `next.config.ts` sends the two addresses to these files and sets a policy that holds them to that (the only outside thing allowed is the Tally questions form).
+- The earlier front page is still in `app/page.tsx`. To bring it back, delete the first rewrite in `next.config.ts`.
+- Links to these two pages are plain `<a>` links, not `<Link>`, because they are plain files.
+
+**Still to fill:** `FORM_ID` in `public/care/index.html` is the Tally form for the demo's questions (the questions are in `memu-platform/sites/care/survey.txt`; the form needs one hidden field named `reached`). Until it is filled, the demo's last step offers the early-access form instead.
+
+**Where the pages come from:** the working copies are `memu-platform/sites/home/` and `memu-platform/sites/care/`. The copies here differ only in addresses (fonts, links between pages) and the last step's fallback.
+
+**Building where Google Fonts cannot be reached:** `app/layout.tsx` fetches fonts at build time. Vercel can; a closed network cannot.
+
+---
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started

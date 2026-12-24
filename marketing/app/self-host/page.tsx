@@ -95,7 +95,7 @@ export default function SelfHostPage() {
         <div className="container-narrow text-center">
           <div className="eyebrow" style={{ justifyContent: 'center', marginBottom: 24 }}>For the technical reader</div>
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '16px 32px', fontSize: '1.0625rem', color: 'var(--text-2)', lineHeight: 1.6 }}>
-            <span><strong style={{ color: 'var(--text)' }}>Solid-compliant</strong> — your data lives in standards-based pods you control</span>
+            <span><strong style={{ color: 'var(--text)' }}>Built on Solid standards</strong> — your data lives in standards-based pods you control</span>
             <span>·</span>
             <span><strong style={{ color: 'var(--text)' }}>Open architecture</strong> — inspectable, extensible, no lock-in by design</span>
             <span>·</span>

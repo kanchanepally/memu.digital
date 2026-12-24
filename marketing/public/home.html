@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Memu: hand it over. It gets done.</title>
+<meta name="description" content="Memu holds every part of your life, each kept its own. Hand something over and it does the legwork. You still choose, pay and sign.">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-icon.png">
+<meta property="og:title" content="Memu: hand it over. It gets done.">
+<meta property="og:description" content="Memu holds every part of your life, each kept its own. Hand something over and it does the legwork. You still choose, pay and sign.">
+<meta property="og:image" content="https://memu.digital/brand/memu-lockup.png">
+<meta property="og:url" content="https://memu.digital/">
+<script>try{var t=localStorage.getItem('memu-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+/* Layout idea: an indigo hero where you hand something over and see what Memu made, then light bands that explain why it can, with one dark sheet in the middle. */
+:root{color-scheme:light dark;--serif:Newsreader,Georgia,serif;--sans:Inter,system-ui,sans-serif;
+--field:light-dark(#4549a6,#15132b);--deep:light-dark(#3a3d8f,#1f1d3d);--on:#fff;--soft:light-dark(#dfe0fb,#c3c5f5);--line:light-dark(#7377cc,#3a3768);
+--bg:light-dark(#faf9fb,#0e0c1a);--card:light-dark(#fff,#1a1828);--ink:light-dark(#0e0c1e,#eae7f0);--mute:light-dark(#5a5672,#aaa5bf);--rule:light-dark(#e8e4f0,#2b2840);
+--brand:light-dark(#5054b5,#a1a5ff);--tint:light-dark(#eeedf8,#28254a);--onb:light-dark(#fff,#15132b);
+--c-care:light-dark(#5054b5,#a1a5ff);--c-home:light-dark(#1d8f73,#5fcfb0);--c-work:light-dark(#b97a12,#e8b55a);--c-me:light-dark(#b8456a,#f08fb0);--c-write:light-dark(#2f77bd,#7fb8ee)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0}button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
+:focus-visible{outline:3px solid light-dark(#ffb84d,#ffcf80);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body id="top">
+
+<style>
+.hero{background:var(--field);color:var(--on)}
+.bar{max-width:1120px;margin:auto;padding:18px max(5vw,16px) 0;display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
+.logo{display:flex;gap:8px;align-items:center;font:italic 500 25px var(--serif);text-decoration:none}.logo svg{width:30px}
+.pre{color:var(--soft);font-size:14px;margin-right:auto}
+.nl{display:flex;gap:4px}.nl a{color:var(--soft);font-size:14px;text-decoration:none;padding:12px 10px}.nl a:hover{color:#fff;text-decoration:underline}
+@media(max-width:900px){.nl{display:none}}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:24px;background:#fff;color:#33368a;font-weight:600;text-decoration:none}
+.cta.sm{min-height:44px;padding:0 16px;font-size:14px}
+.lead{max-width:1120px;margin:auto;padding:30px max(5vw,16px) 60px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(24px,6vw,80px);align-items:start}
+.lead h1{font-size:clamp(40px,6.4vw,62px)}
+.lead .say>p{font-size:18px;color:var(--soft);margin-top:16px;max-width:31em}
+.lead .say>p.pl{font-size:14px;margin-top:28px;color:#fff;font-weight:600}
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.picks button{border:1px solid var(--line);background:none;color:#fff;border-radius:22px;min-height:44px;padding:0 16px;font-size:15px}
+.picks [aria-pressed=true]{background:#fff;color:#33368a;font-weight:600;border-color:#fff}
+@media(max-width:820px){.lead{grid-template-columns:minmax(0,1fr);padding-bottom:40px}}
+
+/* The screen: what you said, what Memu made, what it already knew, what comes back. */
+.screen{background:var(--bg);color:var(--ink);border-radius:28px;border:8px solid light-dark(#17152b,#3a3768);padding:14px 16px 18px;box-shadow:0 26px 50px #0005}
+.screen .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.screen .logo{font-size:20px;color:var(--brand)}.screen .logo svg{width:24px}
+.you{font:italic 500 20px/1.3 var(--serif)}
+.screen ul{list-style:none;margin:0;padding:0}
+.screen h3{font:600 13px var(--sans);color:var(--mute);margin:16px 0 4px}
+.knows li{padding:8px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.w{display:inline-block;font-size:12px;font-weight:600;border-radius:12px;padding:2px 9px;margin-right:6px;white-space:nowrap}
+.top .w{font-size:13px;padding:6px 12px;border-radius:20px;margin:0}
+.w-care{background:light-dark(#eeedf8,#28254a);color:light-dark(#3f43a0,#b9bcff)}
+.w-home{background:light-dark(#e3f4ef,#12332b);color:light-dark(#0f5c49,#8fd9c2)}
+.w-work{background:light-dark(#fbefd9,#3a2c0e);color:light-dark(#7a4d05,#f0c070)}
+.w-me{background:light-dark(#fbe9ef,#3a1825);color:light-dark(#8a2848,#f3a8c0)}
+.w-write{background:light-dark(#e6f0fb,#11293f);color:light-dark(#154f86,#9cc8f2)}
+.made{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:14px;margin-top:14px}
+.made .ml{font-size:12px;font-weight:600;color:var(--mute)}
+.made .mt{font:600 20px/1.2 var(--serif);margin:2px 0 10px}
+.cap{font-size:13px;color:var(--mute);margin-top:8px}
+.back{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:14px 16px;margin-top:14px}
+.back .bl{font-size:13px;font-weight:600;color:var(--brand);margin-bottom:4px}
+.act{display:block;width:100%;border:0;border-radius:24px;min-height:46px;padding:0 16px;background:var(--brand);color:var(--onb);font-weight:600;margin-top:12px}
+.after{background:var(--tint);border-radius:12px;padding:11px 13px;font-size:14px;margin-top:12px}
+.more{display:inline-block;margin-top:12px;color:var(--brand);font-weight:600;font-size:14px}
+
+/* Dad's care: two readings side by side, and where each line came from. */
+.trend{display:block;width:100%;height:auto}
+.trend line{stroke:var(--c-care);stroke-width:2.5}.trend circle{fill:var(--c-care)}
+.trend text{font:13px var(--sans);fill:var(--mute)}.trend .v{font-weight:600;font-size:17px;fill:var(--ink)}
+.src2 li{padding:8px 0;border-top:1px solid var(--rule);font-size:14px}.src2 small{display:block;color:var(--brand);font-size:12px}
+.strip{background:var(--tint);border-radius:10px;padding:8px 10px;font-size:13px;margin-top:6px}
+
+/* A day that clashes: one morning as a calendar, three worlds side by side. */
+.dayv{position:relative;height:174px;margin:6px 0 22px 26px;border-left:1px solid var(--rule)}
+.dayv .hr{position:absolute;left:-26px;right:0;border-top:1px solid var(--rule);font-size:12px;color:var(--mute);line-height:1;padding-top:2px}
+.blk{position:absolute;width:31%;border-radius:8px;padding:4px 6px;font-size:12px;line-height:1.25;overflow:hidden;border-left:3px solid}
+.blk.w-work{border-color:var(--c-work)}.blk.w-home{border-color:var(--c-home)}.blk.w-care{border-color:var(--c-care)}
+.fix li{padding:7px 0;border-top:1px solid var(--rule);font-size:14px}
+
+/* This week's dinners. */
+.week li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px;padding:6px 0;border-top:1px solid var(--rule);font-size:14px}
+.week b{color:var(--mute);font-weight:600}.week small{display:block;font-size:12px;color:var(--mute)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.d-care{background:var(--c-care)}.d-home{background:var(--c-home)}.d-work{background:var(--c-work)}.d-me{background:var(--c-me)}.d-write{background:var(--c-write)}
+.basket{background:var(--tint);border-radius:10px;padding:9px 10px;font-size:14px;margin-top:8px}
+
+/* The car insurance: prices as bars. */
+.q{margin-top:8px}.q span{display:block;font-size:13px;color:var(--mute);margin-bottom:2px}
+.qb{height:28px;border-radius:8px;display:flex;align-items:center;justify-content:flex-end;padding-right:9px;font-weight:600;font-size:14px;background:var(--tint);color:var(--brand)}
+.qb.old{background:var(--rule);color:var(--ink)}.qb.pick{background:var(--brand);color:var(--onb)}
+
+/* A half marathon: fourteen weeks of long runs. */
+.plan{display:block;width:100%;height:auto}
+.plan text{font:12px var(--sans);fill:var(--mute)}.plan .v{font-weight:600;fill:var(--ink)}
+.f-me{fill:var(--c-me)}.f-work{fill:var(--c-work)}.f-home{fill:var(--c-home)}
+
+/* The writing bench: what each section already has, and where the gaps are. */
+.cov li{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:8px;align-items:center;padding:5px 0;font-size:14px}
+.cov i{display:block;height:10px;border-radius:5px;background:var(--c-write)}
+.cov .gap i{background:none;border:1.5px dashed var(--mute);width:100%}
+.cov .gap{color:var(--mute)}
+.quote{border-top:1px solid var(--rule);margin-top:8px;padding-top:9px;font:italic 500 16px/1.35 var(--serif)}
+.quote small{display:block;font:12px var(--sans);color:var(--brand);margin-top:2px}
+</style>
+<div class="hero">
+<header class="bar">
+<a class="logo" href="#top" aria-label="Memu, top of page"><svg viewBox="0 0 80 80" aria-hidden="true"><g fill="#8b8ff2" opacity=".85"><circle cx="30" cy="50" r="18"/><circle cx="50" cy="50" r="18" fill="#7478dc" opacity=".85"/><circle cx="40" cy="32" r="18" fill="#a5a8ff" opacity=".85"/></g></svg>Memu</a>
+<span class="pre">A look at what we're building</span>
+<nav class="nl" aria-label="More about Memu"><a href="/how">How it works</a><a href="/privacy">Privacy</a><a href="/self-host">Ways to run it</a><a href="/story">Story</a></nav>
+<a class="cta sm" href="https://tally.so/r/ODDZvA">Get early access</a>
+</header>
+<section class="lead">
+<div class="say">
+<h1>Hand it over. It gets done.</h1>
+<p>Memu holds every part of your life, each kept its own. So when you hand something over, it already knows what a good assistant would have to ask. It does the legwork. You still choose, pay and sign.</p>
+<p class="pl" id="pl">Hand Memu one of these</p>
+<div class="picks" role="group" aria-labelledby="pl">
+<button data-k="care" aria-pressed="true">Dad's test results</button>
+<button data-k="clash" aria-pressed="false">A day that clashes</button>
+<button data-k="meals" aria-pressed="false">This week's dinners</button>
+<button data-k="car" aria-pressed="false">The car insurance</button>
+<button data-k="run" aria-pressed="false">A half marathon</button>
+<button data-k="write" aria-pressed="false">The next chapter</button>
+</div>
+</div>
+<div class="screen" id="screen">
+<div class="top"><span class="logo"><svg viewBox="0 0 80 80" aria-hidden="true"><g fill="#8b8ff2" opacity=".85"><circle cx="30" cy="50" r="18"/><circle cx="50" cy="50" r="18" fill="#7478dc" opacity=".85"/><circle cx="40" cy="32" r="18" fill="#a5a8ff" opacity=".85"/></g></svg>Memu</span><span class="w w-care">Dad's care</span></div>
+<p class="you">“Dad's kidney results are in. Can you deal with it?”</p>
+<div class="made">
+<p class="ml">Memu made this</p>
+<p class="mt">Kidneys, in plain words</p>
+<svg class="trend" viewBox="0 0 300 86" role="img" aria-label="Kidney filtering, eGFR: 59 in July, 49 in January"><line x1="46" y1="30" x2="254" y2="52"/><circle cx="46" cy="30" r="6"/><circle cx="254" cy="52" r="6"/><text class="v" x="46" y="16" text-anchor="middle">59</text><text class="v" x="254" y="38" text-anchor="middle">49</text><text x="46" y="78" text-anchor="middle">July</text><text x="254" y="78" text-anchor="middle">January</text><text x="150" y="78" text-anchor="middle">kidney filtering</text></svg>
+<ul class="src2">
+<li>His kidneys are filtering less than in July.<small>From the report</small></li>
+<li>He takes a knee painkiller most evenings.<small>From Nikhil, 20 November</small></li>
+</ul>
+<p class="strip">A message to Dr Menon, with three questions, is written.</p>
+</div>
+<h3>It already knew</h3>
+<ul class="knows">
+<li><span class="w w-care">Dad's care</span>What Nikhil said about the painkiller, weeks ago.</li>
+<li><span class="w w-care">Dad's care</span>He last saw Dr Menon on 4 September.</li>
+<li><span class="w w-work">Work</span>You are in meetings until four today.</li>
+</ul>
+<div class="back"><p class="bl">Comes back to you</p><p>Read the message, change it, and send it from your own phone.</p><button class="act" data-done="care">Read the message</button></div>
+<a class="more" href="/care">See the whole story of Dad's care</a>
+</div>
+</section>
+</div>
+
+<main>
+
+<style>
+.pillars{background:var(--card);border-bottom:1px solid var(--rule)}
+.pillars div{max-width:1120px;margin:auto;padding:20px max(5vw,16px);display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px 22px}
+.pillars a{text-decoration:none;font-size:14px;color:var(--mute);line-height:1.4}
+.pillars b{display:block;font:600 19px/1.2 var(--serif);color:var(--ink);margin-bottom:2px}
+</style>
+<nav class="pillars" aria-label="What Memu rests on"><div>
+<a href="#h-own"><b>You own the context</b>It stays behind walls you own, and it leaves with you.</a>
+<a href="#h-rent"><b>The model is rented</b>Pick who does the thinking. Swap any time.</a>
+<a href="#h-proof"><b>Private and anonymous</b>The AI is sent codes, never names.</a>
+<a href="#h-run"><b>Your hardware, if you like</b>Our cloud, your server, or a box at home.</a>
+</div></nav>
+
+<style>
+.band{padding:64px max(5vw,16px)}.band>div{max-width:1120px;margin:auto}
+.band h2{font-size:clamp(30px,4.4vw,42px);max-width:18em}
+.lede{font-size:18px;color:var(--mute);max-width:36em;margin-top:14px}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:28px}
+.tile{background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:20px}
+.tile h3{font-size:23px;margin-bottom:8px}.tile p{color:var(--mute)}
+.tile a{display:inline-block;margin-top:12px;color:var(--brand);font-weight:600}
+</style>
+<section class="band" aria-labelledby="h-why">
+<div>
+<h2 id="h-why">It can do more because it knows more.</h2>
+<p class="lede">Most assistants meet you as a stranger each time. Memu already has the dates, the people and the promises from every part of your life. So the legwork is finished before it speaks.</p>
+<div class="three">
+<div class="tile"><h3>All your worlds, for you alone</h3><p>Home, work, a parent's care, your own health, the book you are writing. Each is its own world. Only you see across them.</p></div>
+<div class="tile"><h3>The people you invite see one world</h3><p>Your brother sees Dad's care and nothing else. Dad opens the same world and it reads as My health. Your work never meets your family.</p><a href="/care">See Dad's care as the family sees it</a></div>
+<div class="tile"><h3>Say it once</h3><p>Tell Memu something and it shows where it will go and who will see it, before it lands. If it isn't sure, it stays private.</p></div>
+</div>
+</div>
+</section>
+
+<style>
+.dark{background:var(--deep);color:#fff}
+.dark>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.dark .lede{color:var(--soft)}
+.sheet{background:#15132b;color:#fff;border:1px solid #3b3870;border-radius:18px;padding:22px;font-size:15px;line-height:1.5}
+.sheet h3{font-size:21px;margin-bottom:8px}.sheet>p{color:#b9b6da;margin-bottom:14px}
+.sheet dl{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:9px 14px;margin:0}
+.sheet dt{color:#a1a5ff}.sheet dd{margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0!important}
+.btns span{border:1px solid #6a67a8;border-radius:99px;padding:7px 15px;color:#fff}.btns span:last-child{background:#fff;color:#15132b}
+@media(max-width:820px){.dark>div{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.sheet dl{grid-template-columns:minmax(0,1fr);gap:2px}.sheet dd{margin-bottom:9px}}
+</style>
+<section class="band dark" aria-labelledby="h-sheet">
+<div>
+<div>
+<h2 id="h-sheet">One sheet, signed once, for everything that leaves.</h2>
+<p class="lede">Inside your house Memu works freely: reading, comparing, drafting, filling forms ready. Anything that reaches another person goes on one sheet, in plain words. You sign it once. After that, code checks every act against it, not the AI.</p>
+</div>
+<div class="sheet" role="group" aria-label="An example sheet">
+<h3>GET QUOTES FOR THE BATHROOM</h3>
+<p>I will write to five fitters and bring you their quotes side by side.</p>
+<dl>
+<dt>Who</dt><dd>The five firms listed. No one else.</dd>
+<dt>How</dt><dd>Email from your address, signed "Memu, for Deepa".</dd>
+<dt>I will share</dt><dd>The one-page description. Three photos. Your postcode district.</dd>
+<dt>I will not share</dt><dd>Your address or phone number, until you choose who visits. Your budget.</dd>
+<dt>I may</dt><dd>Answer their questions. Offer survey times. Chase twice.</dd>
+<dt>I will not</dt><dd>Accept a quote, book work or agree a price.</dd>
+<dt>Comes back to you</dt><dd>Anything about money. Anyone who wants to phone.</dd>
+<dt>Ends</dt><dd>When all five have answered, or in three weeks.</dd>
+</dl>
+<p class="btns" aria-hidden="true"><span>Read the first email</span><span>Change</span><span>Go</span></p>
+</div>
+</div>
+</section>
+
+<style>
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.yours{list-style:none;margin:22px 0 0;padding:0;font:500 22px/1.3 var(--serif)}
+.yours li{padding:10px 0;border-bottom:1px solid var(--rule)}
+.sizes{margin:22px 0 0;display:grid;gap:10px}
+.sizes div{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:14px 16px}
+.sizes b{display:block;color:var(--brand);font-size:14px}.sizes span{color:var(--mute);font-size:15px}
+@media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" aria-labelledby="h-yours">
+<div class="split">
+<div>
+<h2 id="h-yours">What stays yours.</h2>
+<ul class="yours">
+<li>Every payment. Memu never sees a card.</li>
+<li>Every signature.</li>
+<li>Every choice that commits you.</li>
+<li>Anything about a child, shown to you in its exact words.</li>
+<li>Anything that would show one person's life to another.</li>
+</ul>
+</div>
+<div>
+<h2>Hand over as much as you like.</h2>
+<div class="sizes">
+<div><b>One thing</b>“Tell the plumber Tuesday is fine.”<br><span>One message, whose words you saw.</span></div>
+<div><b>A job</b>“Get quotes for the bathroom.”<br><span>Days of writing, answering and chasing, until it ends.</span></div>
+<div><b>A job that repeats</b>“Send the meter readings each month.”<br><span>The same act each time its moment comes.</span></div>
+<div><b>A whole area</b>“Keep the car.”<br><span>A year of renewals, the MOT and the service, with one page each February on what it did.</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+/* Own the context, rent the model: what is yours on the left, what is hired on the right, and the one thing that crosses. */
+.rig{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:stretch;margin-top:28px}
+.mine,.rent{background:var(--card);border-radius:18px;padding:20px}
+.mine{border:2px solid var(--brand)}.rent{border:1.5px dashed var(--mute)}
+.tag{font-size:13px;font-weight:600;color:var(--brand)}.rent .tag{color:var(--mute)}
+.rig h3{font-size:24px;margin:4px 0 8px}.rig .cap{font-size:14px;color:var(--mute);margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px 0;margin-top:12px}
+.door{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;color:var(--mute);text-align:center;max-width:96px}
+.door::before,.door::after{content:"";flex:1;width:1px;background:var(--mute)}
+.models{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.models button{border:1px solid var(--rule);background:none;border-radius:22px;min-height:44px;padding:0 14px;font-size:15px}
+.models [aria-pressed=true]{background:var(--brand);color:var(--onb);border-color:var(--brand);font-weight:600}
+.mnote{background:var(--tint);border-radius:12px;padding:11px 13px;font-size:14px;margin-top:12px}
+@media(max-width:820px){.rig{grid-template-columns:minmax(0,1fr)}.door{max-width:none;flex-direction:row}.door::before,.door::after{width:auto;height:1px}}
+</style>
+<section class="band" aria-labelledby="h-own">
+<div>
+<h2 id="h-own">Own the context. Rent the model.</h2>
+<p class="lede">Other assistants ask you to move your life into their model. Memu does the opposite. Your life stays behind walls you own, and a model is brought to it. Models will keep changing. What Memu knows about your life stays yours, and grows.</p>
+<div class="rig">
+<div class="mine">
+<p class="tag">Yours, for good</p>
+<h3>Your context</h3>
+<p>The dates, the people, the promises and how you like things done, from every world.</p>
+<div class="chips"><span class="w w-care">Dad's care</span><span class="w w-home">Home</span><span class="w w-work">Work</span><span class="w w-me">My health</span><span class="w w-write">Writing</span></div>
+<p class="cap">Take a copy whenever you like. If you leave, it leaves with you.</p>
+</div>
+<div class="door" aria-label="Only codes cross between your context and the model"><span>Only codes cross</span><mark>Adult-1</mark></div>
+<div class="rent">
+<p class="tag">Rented, and swappable</p>
+<h3 id="h-rent">The model</h3>
+<p>Pick who does the thinking, on your own account if you like. Change your mind tomorrow.</p>
+<div class="models" role="group" aria-label="Who does the thinking"><button data-m="claude" aria-pressed="true">Claude</button><button data-m="gemini" aria-pressed="false">Gemini</button><button data-m="box" aria-pressed="false">A model on your own box</button></div>
+<p class="mnote" id="mnote" aria-live="polite">A frontier model, paid by the question. It is sent code names, never yours.</p>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+.proof{background:var(--tint)}
+.two{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border-radius:22px;padding:4px;margin-top:22px;max-width:360px}
+.two button{border:0;background:none;border-radius:20px;min-height:44px;color:var(--brand);font-weight:600}
+.two [aria-pressed=true]{background:var(--brand);color:var(--onb)}
+.sent{background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:6px 18px;margin-top:14px;max-width:640px}
+.sent p{padding:12px 0}.sent p+p{border-top:1px solid var(--rule)}
+.sent small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+mark{background:var(--tint);color:var(--brand);font-weight:600;border-radius:6px;padding:1px 5px}
+</style>
+<section class="band proof" aria-labelledby="h-proof">
+<div>
+<h2 id="h-proof">The AI gets the facts, not the names.</h2>
+<p class="lede">Names, places and numbers that identify people become codes before any words leave. Each world has its own codes. And you can read every word that was sent.</p>
+<div class="two" role="group" aria-label="Whose eyes"><button data-ai="1" aria-pressed="true">The AI saw</button><button data-ai="0" aria-pressed="false">You see</button></div>
+<div class="sent" id="sent" aria-live="polite">
+<p><mark>Adult-1</mark>'s kidney filtering is 49. The last result was 59.<small>From Dad's care</small></p>
+<p><mark>Child-1</mark> has a school trip. The coach leaves <mark>Detail-2</mark> at 8.15.<small>From Home</small></p>
+<p><mark>Adult-4</mark> is coming to stay in June.<small>From Home. The same person has a different code in each world.</small></p>
+</div>
+<p class="lede">For anything you would rather never left at all, Memu can think at home, on a box you own.</p>
+</div>
+</section>
+
+<style>
+.end .cta{background:var(--brand);color:var(--onb);margin-top:26px}
+.end .note{color:var(--mute);font-size:14px;margin-top:12px}
+.today{background:var(--tint)}.today .three{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+footer{background:var(--field);color:var(--soft);font-size:14px;padding:22px max(5vw,16px) 34px}
+footer div{max-width:1120px;margin:auto}footer a{margin-right:14px}
+</style>
+<section class="band today" aria-labelledby="h-today">
+<div>
+<h2 id="h-today">Where Memu is today</h2>
+<p class="lede">The scenes on this page show where Memu is going. This is what runs now.</p>
+<div class="three">
+<div class="tile"><h3>In daily use</h3><p>One family has run on Memu every day since October 2025, from a small server in their house.</p></div>
+<div class="tile"><h3>On phone and laptop</h3><p>An Android app, and a web version for a laptop or any phone. Names become codes before an AI company sees a word.</p></div>
+<div class="tile"><h3>Open to read</h3><p>The code for the home server is public.</p><a href="https://github.com/kanchanepally/memu.digital">See it on GitHub</a></div>
+<div class="tile"><h3>Next</h3><p>A hosted Memu for the first ten families, so nobody needs a server at home to start.</p><a href="/care">See what they will use first</a></div>
+</div>
+</div>
+</section>
+
+<section class="band end" aria-labelledby="h-run">
+<div>
+<h2 id="h-run">Your data. Your hardware. Your call.</h2>
+<div class="three">
+<div class="tile"><h3>Memu's cloud</h3><p>The easy way in. Names are coded before anything reaches an AI company.</p></div>
+<div class="tile"><h3>Your own server</h3><p>Your data sits on a machine you rent or own. The thinking is rented, behind the codes.</p></div>
+<div class="tile"><h3>A box in your house</h3><p>Your record lives in your house. This is how Memu runs today, in its founder's home.</p></div>
+</div>
+<a class="cta" href="https://tally.so/r/ODDZvA">Get early access</a>
+<p class="note">Private beta, opening to a few families first.</p>
+</div>
+</section>
+
+</main>
+
+<footer><div>
+<p>The family and every detail on this page are made up, to show where Memu is going. Memu explains and helps you ask. It doesn't replace a doctor, and it never pays for anything.</p>
+<p style="margin-top:10px"><a href="/how">How it works</a><a href="/privacy">How the privacy works</a><a href="/self-host">Three ways to run it</a><a href="/platform">The platform</a><a href="/story">The longer story</a></p>
+<p style="margin-top:10px">Made by Hareesh Kanchanepally in Devon, UK. Write to <a href="mailto:hareesh@memu.digital">hareesh@memu.digital</a></p>
+</div></footer>
+
+<script>
+const WORLD = { care: "Dad's care", home: "Home", work: "Work", me: "My health", write: "Writing" };
+
+// A world's own page on this site, where the whole story can be tapped through. Add one as each world is ready.
+const STORY = { care: ["/care", "See the whole story of Dad's care"] };
+
+// The picture Memu made for each thing handed over.
+const PICTURE = {
+  care: () =>
+    `<p class="mt">Kidneys, in plain words</p>` +
+    `<svg class="trend" viewBox="0 0 300 86" role="img" aria-label="Kidney filtering, eGFR: 59 in July, 49 in January"><line x1="46" y1="30" x2="254" y2="52"/><circle cx="46" cy="30" r="6"/><circle cx="254" cy="52" r="6"/><text class="v" x="46" y="16" text-anchor="middle">59</text><text class="v" x="254" y="38" text-anchor="middle">49</text><text x="46" y="78" text-anchor="middle">July</text><text x="254" y="78" text-anchor="middle">January</text><text x="150" y="78" text-anchor="middle">kidney filtering</text></svg>` +
+    `<ul class="src2"><li>His kidneys are filtering less than in July.<small>From the report</small></li><li>He takes a knee painkiller most evenings.<small>From Nikhil, 20 November</small></li></ul>` +
+    `<p class="strip">A message to Dr Menon, with three questions, is written.</p>`,
+
+  clash: () => {
+    // One morning, 7 to 10. Each block: world, start and end in hours, column, words.
+    const blocks = [
+      ['work', 7 + 10 / 60, 10, 0, "7.10 train. Board day, 9 to 5"],
+      ['home', 8, 8.75, 1, "Tara's coach, 8.15"],
+      ['care', 9, 9.75, 2, "Dad's test, 9.00"]
+    ];
+    const pc = h => ((h - 7) / 3 * 100).toFixed(1);
+    return `<p class="mt">Wednesday 14 April</p>` +
+      `<div class="dayv" role="img" aria-label="Between seven and ten: a train at 7.10 for a board day, a school coach at 8.15 and Dad's test at nine, all needing you">` +
+      [7, 8, 9, 10].map(h => `<span class="hr" style="top:${pc(h)}%">${h}</span>`).join('') +
+      blocks.map(([w, a, b, col, t]) => `<span class="blk w-${w}" style="top:${pc(a)}%;height:${(pc(b) - pc(a)).toFixed(1)}%;left:${2 + col * 33}%">${t}</span>`).join('') +
+      `</div><p class="cap">Three places by nine. Here is a way through.</p>` +
+      `<ul class="fix"><li><span class="w w-home">Home</span>Sam does the coach run.</li><li><span class="w w-care">Dad's care</span>Nikhil rings Mum after the test.</li><li><span class="w w-work">Work</span>You take the 7.10.</li></ul>`;
+  },
+
+  meals: () => {
+    const days = [
+      ['Mon', 'Dal and rice'],
+      ['Tue', 'Fish finger wraps', 'home', 'Tara swims, so something quick'],
+      ['Wed', 'Pasta bake', 'work', 'You are in London. Sam cooks'],
+      ['Thu', 'Chicken traybake'],
+      ['Fri', 'Biryani for eight', 'home', 'Six friends are coming'],
+      ['Sat', 'Leftovers'],
+      ['Sun', 'Roast']
+    ];
+    return `<p class="mt">This week's dinners</p><ul class="week">` +
+      days.map(([d, meal, w, why]) => `<li><b>${d}</b><span>${meal}${w ? `<small><i class="dot d-${w}"></i>${why}</small>` : ''}</span></li>`).join('') +
+      `</ul><p class="basket"><b>The basket is filled:</b> 47 items, £118.20. No cod this week, so one gap.</p>`;
+  },
+
+  car: () => {
+    const rows = [
+      ['Your renewal, up £153', 642, 'old'],
+      ['Quote 1. Excess £500, twice yours', 471, ''],
+      ['Quote 2. The same excess as now', 498, 'pick'],
+      ['Quote 3. The same excess as now', 512, '']
+    ];
+    return `<p class="mt">Three quotes, like for like</p>` +
+      rows.map(([label, price, cls]) => `<div class="q"><span>${label}</span><div class="qb ${cls}" style="width:${Math.round(price / 642 * 100)}%">£${price}</div></div>`).join('');
+  },
+
+  run: () => {
+    // The long run each week, in miles. Weeks 7 and 8 are the Easter holidays, 9 and 10 the board fortnight.
+    const miles = [3, 4, 5, 6, 7, 8, 8, 9, 6, 6, 10, 11, 7, 13.1];
+    const kind = i => (i === 6 || i === 7) ? 'home' : (i === 8 || i === 9) ? 'work' : 'me';
+    const bars = miles.map((m, i) => {
+      const h = Math.round(m / 13.1 * 74), x = (2 + i * 21.4).toFixed(1);
+      return `<rect class="f-${kind(i)}" x="${x}" y="${92 - h}" width="16" height="${h}" rx="3"/>` + (i < 3 ? `<circle class="f-me" cx="${(+x + 8).toFixed(1)}" cy="101" r="3"/>` : '');
+    }).join('');
+    return `<p class="mt">Fourteen weeks to 13.1 miles</p>` +
+      `<svg class="plan" viewBox="0 0 300 118" role="img" aria-label="The long run for each of fourteen weeks, rising from 3 miles to 13.1, with two easier weeks during the board fortnight">${bars}<text class="v" x="298" y="12" text-anchor="end">23 May</text><text x="66" y="116">you are here</text></svg>` +
+      `<p class="cap">The long run each week. Dots are runs ticked off from your watch.</p>`;
+  },
+
+  write: () => {
+    const parts = [['The house', 4], ['The station', 2], ['The first winter', 0], ['Letters home', 3], ['What he never said', 0], ['Going back', 0]];
+    return `<p class="mt">Chapter 6: Leaving home</p><ul class="cov">` +
+      parts.map(([name, n]) => n
+        ? `<li><span>${name}</span><i style="width:${n * 24}px" role="img" aria-label="${n} passages"></i></li>`
+        : `<li class="gap"><span>${name}</span><i role="img" aria-label="nothing yet"></i></li>`).join('') +
+      `</ul><p class="cap">Nine passages gathered. Three parts have nothing yet.</p>` +
+      `<p class="quote">“We left before it was light.”<small>Interview 4. The speaker is Person-7 to the AI.</small></p>`;
+  }
+};
+
+// Each thing handed over: its world, what you said, what Memu already knew (and from which world),
+// what comes back to you, and what happens after your tap.
+const HAND = {
+  care: {
+    world: 'care',
+    said: "Dad's kidney results are in. Can you deal with it?",
+    knows: [['care', "What Nikhil said about the painkiller, weeks ago."], ['care', "He last saw Dr Menon on 4 September."], ['work', "You are in meetings until four today."]],
+    back: "Read the message, change it, and send it from your own phone.",
+    button: "Read the message",
+    after: "Memu sends nothing itself. Once you have sent it, Memu remembers you are waiting, and puts every page right when the doctor replies."
+  },
+  clash: {
+    world: 'home',
+    said: "Wednesday looks impossible. Find me a way through.",
+    knows: [['home', "The school's letter: the coach leaves at 8.15."], ['work', "Your board day in London."], ['care', "The repeat test Dr Menon asked for."]],
+    back: "Two notes are written, one to Sam and one to Nikhil. Send them?",
+    button: "Read both notes",
+    after: "Each goes from your own phone. Nikhil is asked about the phone call and learns nothing about your work or your home."
+  },
+  meals: {
+    world: 'home',
+    said: "Sort this week's dinners and the shop.",
+    knows: [['home', "Tara swims on Tuesdays."], ['work', "You are in London on Wednesday."], ['home', "What the family really eats, from the last ten weeks."]],
+    back: "Thursday 7 to 8pm is free for delivery. Check out and pay?",
+    button: "Go to the checkout",
+    after: "The supermarket's own checkout opens, signed in as you. You pay with your own card there. Memu never sees it."
+  },
+  car: {
+    world: 'home',
+    said: "The car insurance has gone up. Sort it.",
+    knows: [['home', "Last year's policy, and its £250 excess."], ['home', "Sam was added as a driver in June."], ['work', "You changed jobs in May, so you drive half as far."]],
+    back: "The cheapest has a higher excess. Choose one and pay.",
+    button: "Choose a quote",
+    after: "You pay on the insurer's own page. Memu never sees a card and never presses pay. It files the certificate when it arrives."
+  },
+  run: {
+    world: 'me',
+    said: "I want to run the half marathon in May.",
+    knows: [['work', "The board fortnight in April: two easier weeks."], ['home', "The Easter holidays: runs move to six in the morning."], ['me', "Your iron was low in March. A question is on your list for the GP."]],
+    back: "Entries close on Friday. The form is filled.",
+    button: "Enter the race",
+    after: "You pay for the entry yourself. If a week slips, the plan moves. Nothing is counted against you, and there are no scores."
+  },
+  write: {
+    world: 'write',
+    said: "Get me ready to write the chapter on leaving home.",
+    knows: [['write', "Fourteen interviews and two years of your notes."], ['write', "The theme you circled three times in your morning pages."], ['home', "Tuesday and Saturday mornings are free this month."]],
+    back: "Tuesday at seven is held for writing. Start with the first gap?",
+    button: "Open the bench",
+    after: "Memu gathers, checks and asks you questions. The writing stays yours."
+  }
+};
+
+// What an AI company is sent: {code|real word} pairs inside each line.
+const SENT = [
+  ["{Adult-1|Dad}'s kidney filtering is 49. The last result was 59.", "From Dad's care"],
+  ["{Child-1|Tara} has a school trip. The coach leaves {Detail-2|Hillside Primary} at 8.15.", "From Home"],
+  ["{Adult-4|Dad} is coming to stay in June.", "From Home. The same person has a different code in each world."]
+];
+
+// Who does the thinking. The context on the left of that picture never changes when this does.
+const MODEL = {
+  claude: "A frontier model, paid by the question. It is sent code names, never yours.",
+  gemini: "A different maker, the same Memu. Switching moves nothing, because your context never lived inside a model.",
+  box: "A smaller model in your own house. Nothing leaves at all. It is slower and plainer, and Memu says so."
+};
+
+let S = { k: 'care', done: {}, ai: true, m: 'claude' };
+const $ = q => document.querySelector(q);
+const logo = $('.screen .logo').outerHTML;
+
+function drawScreen() {
+  const h = HAND[S.k], story = STORY[S.k];
+  $('#screen').innerHTML =
+    `<div class="top">${logo}<span class="w w-${h.world}">${WORLD[h.world]}</span></div>` +
+    `<p class="you">“${h.said}”</p>` +
+    `<div class="made"><p class="ml">Memu made this</p>${PICTURE[S.k]()}</div>` +
+    `<h3>It already knew</h3><ul class="knows">` +
+    h.knows.map(([w, t]) => `<li><span class="w w-${w}">${WORLD[w]}</span>${t}</li>`).join('') +
+    `</ul><div class="back"><p class="bl">Comes back to you</p><p>${h.back}</p>` +
+    (S.done[S.k]
+      ? `<p class="after" tabindex="-1">${h.after}</p>`
+      : `<button class="act" data-done="${S.k}">${h.button}</button>`) +
+    `</div>` +
+    (story ? `<a class="more" href="${story[0]}">${story[1]}</a>` : '');
+  document.querySelectorAll('.picks button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === S.k)));
+}
+
+function drawSent() {
+  $('#sent').innerHTML = SENT.map(([line, from]) =>
+    `<p>${line.replace(/\{(.+?)\|(.+?)\}/g, (_, code, real) => `<mark>${S.ai ? code : real}</mark>`)}<small>${from}</small></p>`
+  ).join('');
+  document.querySelectorAll('[data-ai]').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.ai === '1') === S.ai)));
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.k) { S.k = b.dataset.k; drawScreen(); }
+  else if (b.dataset.done) { S.done[b.dataset.done] = true; drawScreen(); $('.after')?.focus({ preventScroll: true }); }
+  else if (b.dataset.ai) { S.ai = b.dataset.ai === '1'; drawSent(); }
+  else if (b.dataset.m) { S.m = b.dataset.m; drawModel(); }
+});
+
+function drawModel() {
+  $('#mnote').textContent = MODEL[S.m];
+  document.querySelectorAll('[data-m]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === S.m)));
+}
+
+// Keep the reader's place if the page is republished while they have it open.
+function start(saved) {
+  if (saved && HAND[saved.k]) S = { k: saved.k, done: saved.done || {}, ai: saved.ai !== false, m: MODEL[saved.m] ? saved.m : 'claude' };
+  drawScreen();
+  drawSent();
+  drawModel();
+}
+window.claude?.hot?.snapshot?.(() => S);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data);
+</script>
+</body>
+</html>
