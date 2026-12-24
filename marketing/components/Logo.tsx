@@ -28,7 +28,8 @@ export function Logo({
 }: LogoProps) {
   const gradId = `memu-logo-grad-${size}`;
   return (
-    <svg width={size} height={size} viewBox="0 0 80 80" style={{ display: 'block' }} aria-label="Memu">
+    // "isolation" keeps the blend inside the mark, so the mark still shows on a dark page.
+    <svg width={size} height={size} viewBox="0 0 80 80" style={{ display: 'block', isolation: 'isolate' }} aria-label="Memu">
       <defs>
         <linearGradient id={gradId} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor={color1} />

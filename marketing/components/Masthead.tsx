@@ -18,11 +18,9 @@ export function Masthead() {
   return (
     <header className="masthead">
       <div className="masthead-inner">
-        {/* A plain link: the front page is a plain file (public/home.html), so the browser loads it whole. */}
-        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-        <a href="/" onClick={() => setIsOpen(false)}>
+        <Link href="/" onClick={() => setIsOpen(false)}>
           <LogoLockup size={28} />
-        </a>
+        </Link>
 
         <nav className="nav-links">
           {links.map(l => (
@@ -30,7 +28,7 @@ export function Masthead() {
               {l.label}
             </Link>
           ))}
-          {/* The demo is a plain page too (public/care), so a plain link. */}
+          {/* The demo is a plain page (public/care), so a plain link. */}
           <a href="/care" className="nav-link">Demo</a>
         </nav>
 

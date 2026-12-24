@@ -1,0 +1,387 @@
+/* ===================================================================
+   Front page only (app/page.tsx and the components it uses).
+   Layout, type, cards and buttons come from globals.css; this file adds
+   only what the front page has and no other page does.
+   Every class starts with "hp-", because Next keeps this file loaded
+   after the reader moves on to another page.
+   =================================================================== */
+
+/* World colours for chips, dots and bars: the colour, a soft background, and the ink that sits on it. */
+.hp-w-care  { --w: #5054B5; --w-bg: #EEEDF8; --w-ink: #3F43A0; }
+.hp-w-home  { --w: #1D8F73; --w-bg: #E3F4EF; --w-ink: #0F5C49; }
+.hp-w-work  { --w: #B97A12; --w-bg: #FBEFD9; --w-ink: #7A4D05; }
+.hp-w-me    { --w: #B8456A; --w-bg: #FBE9EF; --w-ink: #8A2848; }
+.hp-w-write { --w: #2F77BD; --w-bg: #E6F0FB; --w-ink: #154F86; }
+[data-theme="dark"] .hp-w-care  { --w: #A1A5FF; --w-bg: #28254A; --w-ink: #B9BCFF; }
+[data-theme="dark"] .hp-w-home  { --w: #5FCFB0; --w-bg: #12332B; --w-ink: #8FD9C2; }
+[data-theme="dark"] .hp-w-work  { --w: #E8B55A; --w-bg: #3A2C0E; --w-ink: #F0C070; }
+[data-theme="dark"] .hp-w-me    { --w: #F08FB0; --w-bg: #3A1825; --w-ink: #F3A8C0; }
+[data-theme="dark"] .hp-w-write { --w: #7FB8EE; --w-bg: #11293F; --w-ink: #9CC8F2; }
+
+.hp-chip {
+  display: inline-block;
+  padding: 2px 10px;
+  margin-right: 6px;
+  border-radius: 100px;
+  background: var(--w-bg);
+  color: var(--w-ink);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.hp-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--w);
+}
+
+/* The sticky menu must not cover a heading reached from a link on this page. */
+.hp [id] { scroll-margin-top: 104px; }
+
+/* Section headings break into lines of even length, so no word is left alone on the last line. */
+.hp .section-title { text-wrap: balance; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hp *, .hp *::before, .hp *::after { animation: none !important; transition: none !important; }
+}
+
+/* ─── Hero: headline and choices on the left, the screen on the right ─── */
+.hp-lead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+  gap: 56px;
+  align-items: start;
+}
+
+/* A little smaller than other pages between phone and laptop width, so two words fit beside the screen. */
+.hp-lead .hero-title { font-size: clamp(2.8rem, 7.5vw, 6rem); }
+
+.hp-picks-label { margin-bottom: 14px; color: var(--text-2); }
+
+.hp-picks { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* A choice you can press: the six things to hand over, the model, and whose eyes. */
+.hp-pill {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 500;
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.hp-pill:hover { background: var(--surface-alt); }
+
+.hp-pill[aria-pressed="true"] {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--text-inverse);
+}
+
+@media (max-width: 920px) {
+  .hp-lead { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+}
+
+/* ─── The screen: what you said, what Memu made, what it already knew, what comes back ─── */
+.hp-screen {
+  padding: 16px 16px 20px;
+  border: 8px solid #17152B;
+  border-radius: 34px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+  box-shadow: 0 24px 48px rgba(14, 12, 30, 0.16);
+}
+
+[data-theme="dark"] .hp-screen { border-color: #3A3768; }
+
+.hp-screen ul { list-style: none; }
+.hp-screen small { display: block; font-size: 12px; color: var(--text-2); }
+.hp-screen small.hp-from { color: var(--brand); }
+
+.hp-screen-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.hp-screen-top .hp-chip { margin: 0; padding: 5px 12px; font-size: 13px; }
+.hp-screen-brand { display: flex; align-items: center; gap: 8px; }
+
+.hp-you {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.hp-panel {
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+/* Small capital labels, in the manner of the site's eyebrow. */
+.hp-label {
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+.hp-label-brand { color: var(--brand); }
+.hp-knows-label { margin: 18px 0 6px; }
+
+.hp-made-title {
+  margin: 2px 0 10px;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.hp-rows li { padding: 8px 0; border-top: 1px solid var(--border); }
+.hp-cap { margin-top: 8px; font-size: 13px; line-height: 1.5; color: var(--text-2); }
+.hp-back { margin-top: 4px; font-size: 14px; line-height: 1.5; color: var(--text); }
+.hp-act { width: 100%; margin-top: 12px; }
+
+/* A tinted line: a note inside a picture, what happens after your tap, the model's note. */
+.hp-note {
+  margin-top: 12px;
+  padding: 10px 13px;
+  border-radius: 12px;
+  background: var(--brand-soft);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.hp-more {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: 44px;
+  margin-top: 4px;
+  color: var(--brand);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.hp-more:hover { text-decoration: underline; }
+
+/* Pictures drawn as SVG: the kidney trend and the fourteen-week plan. */
+.hp-pic { display: block; width: 100%; height: auto; }
+.hp-pic text { font-family: var(--font-ui); font-size: 13px; fill: var(--text-2); }
+.hp-pic .hp-v { font-weight: 600; fill: var(--text); }
+.hp-trend line { stroke: var(--w); stroke-width: 2.5; }
+.hp-trend circle { fill: var(--w); }
+.hp-trend .hp-v { font-size: 17px; }
+.hp-plan text { font-size: 12px; }
+.hp-plan rect, .hp-plan circle { fill: var(--w); }
+
+/* A day that clashes: one morning as a calendar, three worlds side by side. */
+.hp-day { position: relative; height: 174px; margin: 6px 0 22px 26px; border-left: 1px solid var(--border); }
+
+.hp-day-hour {
+  position: absolute;
+  left: -26px;
+  right: 0;
+  padding-top: 2px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  line-height: 1;
+  color: var(--text-2);
+}
+
+.hp-day-block {
+  position: absolute;
+  width: 31%;
+  padding: 4px 6px;
+  border-left: 3px solid var(--w);
+  border-radius: 8px;
+  background: var(--w-bg);
+  color: var(--w-ink);
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+/* This week's dinners. */
+.hp-week li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 8px; padding: 6px 0; }
+.hp-week b { font-weight: 600; color: var(--text-2); }
+
+/* The car insurance: prices as bars. */
+.hp-quote { margin-top: 8px; }
+.hp-quote span { display: block; margin-bottom: 2px; font-size: 13px; color: var(--text-2); }
+
+.hp-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 28px;
+  padding-right: 9px;
+  border-radius: 8px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.hp-bar-old { background: var(--border); color: var(--text); }
+.hp-bar-pick { background: var(--brand); color: var(--text-inverse); }
+
+/* The writing bench: what each part already has, and where the gaps are. */
+.hp-cov li { display: grid; grid-template-columns: minmax(0, 1fr) 96px; gap: 8px; align-items: center; padding: 5px 0; }
+.hp-cov-bar { display: block; height: 10px; border-radius: 5px; background: var(--w); }
+.hp-gap { color: var(--text-2); }
+.hp-gap .hp-cov-bar { width: 100%; border: 1.5px dashed var(--text-3); background: none; }
+
+.hp-said {
+  margin-top: 8px;
+  padding-top: 9px;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.hp-said small { margin-top: 2px; font-family: var(--font-ui); font-style: normal; font-weight: 400; }
+
+/* ─── Four pillars: a strip of links under the hero ─── */
+.hp-pillars {
+  padding: 28px 0;
+  border-top: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--border-soft);
+  background: var(--surface);
+}
+
+.hp-pillars-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 28px; }
+.hp-pillars a { display: block; font-size: 14px; line-height: 1.45; color: var(--text-2); }
+
+.hp-pillars strong {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.hp-pillars a:hover strong { color: var(--brand); }
+
+@media (max-width: 920px) {
+  .hp-pillars-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ─── The signed sheet: the one dark card, dark in both themes ─── */
+.hp-sheet {
+  padding: 28px;
+  border: 1px solid #3B3870;
+  border-radius: var(--radius-lg);
+  background: #15132B;
+  color: #FFFFFF;
+  font-size: 15px;
+  line-height: 1.5;
+  box-shadow: 0 24px 48px rgba(14, 12, 30, 0.18);
+}
+
+.hp-sheet-title { font-size: 1rem; font-weight: 700; letter-spacing: 0.08em; line-height: 1.4; color: #A1A5FF; }
+.hp-sheet-lead { margin: 8px 0 18px; font-size: 15px; line-height: 1.5; color: #B9B6DA; }
+.hp-sheet dl { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 9px 14px; }
+.hp-sheet dt { color: #A1A5FF; }
+.hp-sheet-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; font-size: 15px; line-height: 1.5; color: #FFFFFF; }
+.hp-sheet-buttons span { padding: 7px 15px; border: 1px solid #6A67A8; border-radius: 100px; }
+.hp-sheet-buttons span:last-child { background: #FFFFFF; color: #15132B; }
+
+@media (max-width: 520px) {
+  .hp-sheet { padding: 22px; }
+  .hp-sheet dl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .hp-sheet dd { margin-bottom: 9px; }
+}
+
+/* ─── What stays yours, beside how much you can hand over ─── */
+/* Two columns, each a heading above its list. The headings share a row so the lists start level. */
+.hp-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto 1fr;
+  grid-auto-flow: column;
+  gap: 12px 60px;
+}
+
+.hp-pair h2 { align-self: end; }
+
+.hp-yours { list-style: none; font-family: var(--font-serif); font-size: 1.375rem; line-height: 1.3; color: var(--text); }
+.hp-yours li { padding: 14px 0; border-bottom: 1px solid var(--border); }
+.hp-sizes { display: grid; gap: 12px; align-content: start; }
+.hp-size { padding: 18px 22px; gap: 4px; }
+.hp-size strong { font-size: 14px; font-weight: 600; color: var(--brand); }
+.hp-size span { font-size: 1.0625rem; line-height: 1.5; color: var(--text); }
+
+@media (max-width: 920px) {
+  .hp-pair { display: block; }
+  .hp-pair h2:not(:first-child) { margin-top: 56px; }
+}
+
+/* ─── Own the context, rent the model: yours on the left, hired on the right, and the one thing that crosses ─── */
+.hp-rig { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 16px; align-items: stretch; }
+.hp-mine { border: 2px solid var(--brand); }
+.hp-rent { border: 1.5px dashed var(--text-3); }
+.hp-chips { display: flex; flex-wrap: wrap; gap: 6px 0; }
+
+.hp-door {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: 96px;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--text-2);
+}
+
+.hp-door::before, .hp-door::after { content: ""; flex: 1; width: 1px; background: var(--text-3); }
+
+.hp-code { background: var(--brand-soft); color: var(--brand); font-weight: 600; }
+
+@media (max-width: 920px) {
+  .hp-rig { grid-template-columns: minmax(0, 1fr); }
+  .hp-door { flex-direction: row; max-width: none; }
+  .hp-door::before, .hp-door::after { width: auto; height: 1px; }
+}
+
+/* ─── What the AI was sent ─── */
+.hp-sent { max-width: 640px; margin: 16px 0 40px; padding: 8px 28px; gap: 0; }
+.hp-sent p { padding: 14px 0; color: var(--text); }
+.hp-sent p + p { border-top: 1px solid var(--border-soft); }
+.hp-sent small { display: block; margin-top: 2px; font-size: 13px; color: var(--text-2); }
+
+/* ─── The last lines: the made-up-family note ─── */
+.hp-fineprint {
+  max-width: 720px;
+  margin-top: 72px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-2);
+}

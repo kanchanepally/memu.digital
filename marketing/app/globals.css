@@ -555,6 +555,28 @@ em.dim {
   font-size: 12px;
 }
 
+/* On a narrow screen the links fall into rows of even length, and "Write to ..." moves down as one piece. */
+.footer-links {
+  margin-top: 16px;
+  text-wrap: balance;
+}
+
+.footer-made span { display: inline-block; }
+
+/* Padding makes each small link tall enough to tap. */
+.footer-links a, .footer-made a {
+  display: inline-block;
+  padding: 12px 8px;
+  color: var(--text-2);
+}
+
+.footer-made a { padding: 12px 0; }
+
+.footer-links a:hover, .footer-made a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
 /* ===================================================================
    Comparison table
    =================================================================== */
