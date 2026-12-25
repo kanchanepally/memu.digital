@@ -1,12 +1,14 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import { LogoLockup } from './Logo';
 import { ThemeToggle } from './ThemeToggle';
 
 export function Masthead() {
   const [isOpen, setIsOpen] = useState(false);
+  const pathname = usePathname();
 
   const links = [
     { href: '/platform', label: 'Platform' },
@@ -14,6 +16,9 @@ export function Masthead() {
     { href: '/privacy', label: 'Privacy' },
     { href: '/self-host', label: 'Self-host' },
   ];
+
+  // The page being read is marked in the menu, for the eye and for a screen reader.
+  const current = (href: string) => (pathname === href || pathname.startsWith(`${href}/`) ? 'page' : undefined);
 
   return (
     <header className="masthead">
@@ -24,7 +29,7 @@ export function Masthead() {
 
         <nav className="nav-links">
           {links.map(l => (
-            <Link key={l.href} href={l.href} className="nav-link">
+            <Link key={l.href} href={l.href} className="nav-link" aria-current={current(l.href)}>
               {l.label}
             </Link>
           ))}
@@ -61,7 +66,6 @@ export function Masthead() {
             target="_blank"
             rel="noopener noreferrer"
             className="nav-cta"
-            style={{ display: typeof window !== 'undefined' && window.innerWidth < 720 ? 'none' : 'inline-flex' }}
           >
             Early Access
           </a>
@@ -75,6 +79,7 @@ export function Masthead() {
               key={l.href}
               href={l.href}
               className="nav-link-mobile"
+              aria-current={current(l.href)}
               onClick={() => setIsOpen(false)}
             >
               {l.label}

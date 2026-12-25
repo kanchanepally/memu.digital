@@ -26,7 +26,7 @@ const EARLY_ACCESS = 'https://tally.so/r/ODDZvA';
 export default function Home() {
   return (
     <div className="hp">
-      {/* ─── Hero: hand something over, and see what Memu made ─── */}
+      {/* ─── Hero: one day with Memu, which speaks first ─── */}
       <section className="hero">
         <div className="hero-glow" aria-hidden />
         <div className="container" style={{ position: 'relative' }}>
@@ -40,7 +40,7 @@ export default function Home() {
               It gets <em>done</em>.
             </h1>
             <p className="hero-subtitle" style={{ maxWidth: 680, marginTop: 24, fontSize: '1.25rem' }}>
-              Memu holds every part of your life, each kept its own. So when you hand something over, it already knows what a good assistant would have to ask. It does the legwork. You still choose, pay and sign.
+              Memu holds every part of your life, each kept its own. So it notices what needs you and gets it ready before you ask. Hand it anything else, and it already knows what a good assistant would have to ask. You still choose, pay and sign.
             </p>
           </HandOver>
         </div>
@@ -63,7 +63,14 @@ export default function Home() {
           <p className="section-lede">
             Most assistants meet you as a stranger each time. Memu already has the dates, the people and the promises from every part of your life. So the legwork is finished before it speaks.
           </p>
-          <div className="grid-3">
+          {/* Four tiles, two by two, as in "Where Memu is today". */}
+          <div className="grid-4">
+            <div className="card">
+              <h3 className="card-title">It speaks first</h3>
+              <p className="card-body">
+                Memu reads what arrives while you sleep and tells you in the morning what is ready. It does not wait to be asked.
+              </p>
+            </div>
             <div className="card">
               <h3 className="card-title">All your worlds, for you alone</h3>
               <p className="card-body">

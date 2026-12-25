@@ -67,7 +67,7 @@
 
 .hp-picks { display: flex; flex-wrap: wrap; gap: 8px; }
 
-/* A choice you can press: the six things to hand over, the model, and whose eyes. */
+/* A choice you can press: the six moments of the day, the model, and whose eyes. */
 .hp-pill {
   min-height: 44px;
   padding: 0 18px;
@@ -91,8 +91,8 @@
   color: var(--text-inverse);
 }
 
-/* On a phone the screen comes straight after the lead and before the six choices,
-   so a visitor sees it playing without scrolling far. The words and the choices are
+/* On a phone the screen comes straight after the lead and before the six moments,
+   so a visitor sees it playing without scrolling far. The words and the moments are
    lifted out of their column so the screen can sit between them. */
 @media (max-width: 920px) {
   .hp > .hero { padding-top: 48px; }
@@ -115,7 +115,7 @@
 .hp-control { min-height: 44px; padding: 0 20px; font-size: 14px; }
 .hp-control-toggle { min-width: 92px; } /* "Pause" and "Play" take the same room, so nothing beside them moves */
 
-/* ─── The screen: what you said, what Memu made, what it already knew, what comes back ─── */
+/* ─── The screen: what Memu noticed, what it made, what it already knew, what comes back ─── */
 /* Its height is fixed, so the page never moves while it plays. What it shows scrolls inside it.
    Beside the headline it is 640px tall, less on a short window so it and its buttons stay in view
    (the 196px is the menu, the space above the phone and the buttons below it). */
@@ -162,20 +162,17 @@
 .hp-page { padding: 14px 16px 20px; }
 
 /* Each part of a scene arrives quietly: it fades in and rises a little. */
-.hp-part { animation: hp-arrive 0.45s ease both; }
+.hp-part { animation: hp-arrive 0.4s ease both; }
 
 @keyframes hp-arrive {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: none; }
 }
 
-/* Read by a screen reader, not shown. */
-.hp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-
 /* The start screen: one view across every world. A little closer set than a scene, so it shows whole. */
 .hp-all { padding: 12px 16px 8px; }
-.hp-all .hp-knows-label { margin: 16px 0 4px; }
-.hp-all .hp-rows li { padding: 7px 0; }
+.hp-all .hp-knows-label { margin: 14px 0 4px; }
+.hp-all .hp-rows li { padding: 6px 0; }
 
 .hp-hello {
   font-family: var(--font-serif);
@@ -202,16 +199,15 @@
   box-shadow: var(--shadow-card);
 }
 
-.hp-you {
+/* What Memu noticed: its own words open every scene, and under them where they came from. */
+.hp-noticed {
+  margin-top: 4px;
   font-family: var(--font-serif);
   font-style: italic;
   font-size: 1.25rem;
   line-height: 1.3;
   color: var(--text);
 }
-
-/* Where the next letter will land, while what you said is being typed. */
-.hp-caret { display: inline-block; width: 2px; height: 0.95em; margin-left: 2px; vertical-align: -0.12em; background: var(--brand); }
 
 .hp-panel {
   margin-top: 14px;

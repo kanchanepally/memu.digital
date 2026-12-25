@@ -129,5 +129,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.do){D[d.do]();if(d.do!=='read'){draw(['send','ask','change','bp'].includes(d.do)?'':'step');if(d.do==='send'){const c=$('#scr');c.scrollTop=c.scrollHeight}$('#scr')?.focus({preventScroll:true})}}});
 document.addEventListener('input',e=>{if(e.target.id==='letter')S.letter=e.target.value;if(e.target.id==='dadq')S.q=e.target.value;if(e.target.id==='bp')S.bp=e.target.value;});
 $('#mark').innerHTML=svg+'Memu';
+if(location.hostname!=='care.memu.digital')$('#mark').href='/';
 draw();
 }</script></body></html>
