@@ -6,7 +6,7 @@ The public site. A Next.js app (`app/`) plus the care demo, which is plain pages
 
 **The front page** is `app/page.tsx`, a page of the app like the others. It has the same menu, footer, fonts and light and dark themes as every other page.
 
-- Its working parts are three small components: `components/HandOver.tsx` (pick one of six things to hand over; the pictures are in `components/HandOverPictures.tsx`), `components/ModelSwitch.tsx` and `components/WhatWasSent.tsx`.
+- Its working parts are three small components: `components/HandOver.tsx` (the phone screen: it opens on All my worlds, then plays one day of six things handed over by itself, and you can pick any one of the six; the pictures are in `components/HandOverPictures.tsx`), `components/ModelSwitch.tsx` and `components/WhatWasSent.tsx`.
 - Its own styles are in `app/home.css`. Everything else comes from `app/globals.css`.
 - The family and every detail on it are made up.
 

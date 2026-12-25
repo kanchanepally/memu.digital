@@ -14,3 +14,8 @@ export const WORLD: Record<WorldKey, string> = {
 export function WorldChip({ world }: { world: WorldKey }) {
   return <span className={`hp-chip hp-w-${world}`}>{WORLD[world]}</span>;
 }
+
+// The view across every world, which only you see. It has no colour of its own.
+export function AllWorldsChip() {
+  return <span className="hp-chip hp-chip-all">All my worlds</span>;
+}
