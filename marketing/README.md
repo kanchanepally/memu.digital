@@ -1,3 +1,40 @@
+# memu.digital
+
+The public site. A Next.js app (`app/`) plus the care demo, which is plain pages in `public/care/`.
+
+## The front page and the care demo
+
+**The front page** is `app/page.tsx`, a page of the app like the others. It has the same menu, footer, fonts and light and dark themes as every other page.
+
+- Its working parts are three small components: `components/HandOver.tsx` (the phone screen: it opens on All my worlds, then plays one day of six things handed over by itself, and you can pick any one of the six; the pictures are in `components/HandOverPictures.tsx`), `components/ModelSwitch.tsx` and `components/WhatWasSent.tsx`.
+- Its own styles are in `app/home.css`. Everything else comes from `app/globals.css`.
+- The family and every detail on it are made up.
+
+**The care demo** is `public/care/index.html`. Its privacy note is `public/care/privacy.html`.
+
+- It answers at two addresses: `memu.digital/care` and `care.memu.digital`. On `care.memu.digital`, `/` is the demo and `/privacy` is its privacy note. `next.config.ts` does this.
+- It uses the fonts in `public/fonts/` and asks nothing of any other site. `next.config.ts` sets a policy that holds it to that (the only outside thing allowed is the Tally questions form).
+- Links to the demo are plain `<a>` links, not `<Link>`, because it is a plain file.
+
+### Adding a world's demo
+
+Each world's demo has its own address (`care.memu.digital` now, `home.memu.digital` and others later), all from this one codebase.
+
+1. Add the folder under `public/`, with an `index.html` and a `privacy.html` (for example `public/home/`).
+2. Add one entry to the `worlds` list in `next.config.ts` (for example `{ host: "home.memu.digital", folder: "home" }`). The rewrites and the policy are built from that list.
+3. Add the address to the Vercel project.
+4. Add the DNS record Vercel asks for.
+
+`care.memu.digital` itself needs steps 3 and 4 before it answers.
+
+**Still to fill:** `FORM_ID` in `public/care/index.html` is the Tally form for the demo's questions (the questions are in `memu-platform/sites/care/survey.txt`; the form needs one hidden field named `reached`). Until it is filled, the demo's last step offers the early-access form instead.
+
+**Where the pages come from:** the care demo's working copy is `memu-platform/sites/care/`. The copy here differs only in addresses (fonts, links between pages) and the last step's fallback. The front page began as `memu-platform/sites/home/`; its words now live in `app/page.tsx` and the components above.
+
+**Building where Google Fonts cannot be reached:** `app/layout.tsx` fetches fonts at build time. Vercel can; a closed network cannot.
+
+---
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started

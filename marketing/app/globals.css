@@ -499,13 +499,16 @@ em.dim {
 
 .nav-link:hover { color: var(--text); }
 
-.nav-link.active {
+.nav-link.active,
+.nav-link[aria-current="page"] {
   color: var(--text);
   font-weight: 600;
   border-bottom-color: var(--brand);
 }
 
 .nav-cta {
+  display: inline-flex;
+  align-items: center;
   padding: 9px 18px;
   border-radius: 100px;
   background: var(--brand);
@@ -521,6 +524,11 @@ em.dim {
 .nav-cta:hover {
   transform: translateY(-1px);
   box-shadow: 0 6px 16px rgba(80, 84, 181, 0.3);
+}
+
+/* On a phone the menu that opens has its own Early Access button, so the bar keeps to the logo, the theme switch and the menu button. */
+@media (max-width: 720px) {
+  .masthead .nav-cta { display: none; }
 }
 
 /* ===================================================================
@@ -553,6 +561,28 @@ em.dim {
 .footer-telugu {
   margin-top: 8px;
   font-size: 12px;
+}
+
+/* On a narrow screen the links fall into rows of even length, and "Write to ..." moves down as one piece. */
+.footer-links {
+  margin-top: 16px;
+  text-wrap: balance;
+}
+
+.footer-made span { display: inline-block; }
+
+/* Padding makes each small link tall enough to tap. */
+.footer-links a, .footer-made a {
+  display: inline-block;
+  padding: 12px 8px;
+  color: var(--text-2);
+}
+
+.footer-made a { padding: 12px 0; }
+
+.footer-links a:hover, .footer-made a:hover {
+  color: var(--text);
+  text-decoration: underline;
 }
 
 /* ===================================================================
@@ -634,7 +664,7 @@ em.dim {
   border: none;
   color: var(--text);
   cursor: pointer;
-  padding: 8px;
+  padding: 10px; /* a 44px target */
 }
 
 @media (max-width: 720px) {
@@ -663,3 +693,6 @@ em.dim {
 }
 
 .nav-link-mobile:last-of-type { border-bottom: none; }
+
+/* The page being read, in the phone's menu. */
+.nav-link-mobile[aria-current="page"] { color: var(--brand); font-weight: 600; }

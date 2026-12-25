@@ -10,7 +10,7 @@ const PRINCIPLES = [
   {
     mark: MarkPrivacy,
     title: 'The AI never knows who you are.',
-    body: "Before anything reaches an external model, a layer called the Digital Twin replaces every identifying detail — names, family members, places, specifics — with stable anonymous labels. Not encrypted-so-we-could-decrypt-it. Anonymised, so there's nothing to decrypt.",
+    body: "Before anything reaches an AI company, Memu turns the names, places and numbers that identify people into codes. The model works on the codes.",
     example: {
       user: 'Does Jamie\'s swimming on Thursday clash with my dentist appointment?',
       ai: 'Does [Child-1]\'s [Activity-3] on [Day-Th] clash with [Appointment-2]?',
@@ -24,7 +24,7 @@ const PRINCIPLES = [
   {
     mark: MarkLens,
     title: 'You hold the only lens that sees across.',
-    body: 'You can look across your own worlds, because you own them. Nothing else can — not another user, not an external AI, not Memu itself acting on its own. The whole-life view exists for exactly one person: you.',
+    body: 'You can look across your own worlds, because you own them. No other person can, and no AI company can. When Memu notices something across them, it tells only you. The whole-life view exists for exactly one person: you.',
   },
   {
     mark: MarkReceipts,
