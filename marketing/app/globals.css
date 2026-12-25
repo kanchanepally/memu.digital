@@ -664,7 +664,7 @@ em.dim {
   border: none;
   color: var(--text);
   cursor: pointer;
-  padding: 8px;
+  padding: 10px; /* a 44px target */
 }
 
 @media (max-width: 720px) {

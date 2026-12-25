@@ -108,11 +108,11 @@ const SCENES: Record<SceneKey, Scene> = {
     noticed: 'Tomorrow morning is dry, and you are free until nine. Your long run is due: seven miles.',
     source: 'From your plan, your calendar and the forecast.',
     Picture: RunPicture,
-    asked: { words: 'I want to run the half marathon in May.', when: 'You, on 9 March. This plan came from that.' },
+    asked: { words: 'I want to run the half marathon in May.', when: 'You, on 11 February. This plan came from that.' },
     knows: [
-      ['work', 'You are in Singapore for a week from 26 April. Those two weeks are lighter, with routes from your hotel.'],
+      ['work', 'You are in Singapore for a week from 12 April. Those two weeks are lighter, with routes from your hotel.'],
       ['home', 'The Easter holidays: runs move to six in the morning.'],
-      ['me', 'Your iron was low in March. A question is on your list for the GP.'],
+      ['me', 'Your iron was low in January. A question is on your list for the GP.'],
     ],
     back: 'Hold 6.45 to 8.00 tomorrow for it? Entries close on Friday, and the form is filled.',
     button: 'Hold the time',
@@ -530,7 +530,7 @@ export function HandOver({ children }: { children: ReactNode }) {
               ) : (
                 <>
                   <p className="hp-hello">Good morning, Deepa.</p>
-                  <p className="hp-cap">Tuesday 13 April. Only you see this.</p>
+                  <p className="hp-cap">Tuesday 9 March. Only you see this.</p>
                   <p className="hp-cap">{OVERNIGHT}</p>
 
                   <p className="hp-label hp-label-brand hp-knows-label">Ready for you</p>

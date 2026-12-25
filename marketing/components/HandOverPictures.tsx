@@ -13,7 +13,7 @@ export function CarePicture() {
         className="hp-pic hp-trend hp-w-care"
         viewBox="0 0 300 86"
         role="img"
-        aria-label="Kidney filtering, eGFR: 59 in July, 49 in January"
+        aria-label="Kidney filtering, eGFR: 59 in July, 49 in March"
       >
         <line x1="46" y1="30" x2="254" y2="52" />
         <circle cx="46" cy="30" r="6" />
@@ -21,12 +21,12 @@ export function CarePicture() {
         <text className="hp-v" x="46" y="16" textAnchor="middle">59</text>
         <text className="hp-v" x="254" y="38" textAnchor="middle">49</text>
         <text x="46" y="78" textAnchor="middle">July</text>
-        <text x="254" y="78" textAnchor="middle">January</text>
+        <text x="254" y="78" textAnchor="middle">March</text>
         <text x="150" y="78" textAnchor="middle">kidney filtering</text>
       </svg>
       <ul className="hp-rows">
         <li>His kidneys are filtering less than in July.<small className="hp-from">From the report</small></li>
-        <li>He takes a knee painkiller most evenings.<small className="hp-from">From Nikhil, 20 November</small></li>
+        <li>He takes a knee painkiller most evenings.<small className="hp-from">From Nikhil, 12 February</small></li>
       </ul>
       <p className="hp-note">A message to Dr Menon, with three questions, is written.</p>
     </>
@@ -47,7 +47,7 @@ const downTheMorning = (hour: number) => ((hour - 7) / 3) * 100;
 export function ClashPicture() {
   return (
     <>
-      <p className="hp-made-title">Wednesday 14 April</p>
+      <p className="hp-made-title">Wednesday 10 March</p>
       <div
         className="hp-day"
         role="img"
@@ -145,7 +145,7 @@ export function CarPicture() {
 }
 
 // A half marathon: the long run each week, in miles, for fourteen weeks.
-// Weeks 7 and 8 are the Easter holidays, 9 and 10 the board fortnight.
+// Weeks 7 and 8 are the Easter holidays, 9 and 10 the weeks around a work trip abroad.
 const LONG_RUNS = [3, 4, 5, 6, 7, 8, 8, 9, 6, 6, 10, 11, 7, 13.1];
 const weekWorld = (i: number): WorldKey => (i === 6 || i === 7 ? 'home' : i === 8 || i === 9 ? 'work' : 'me');
 
@@ -157,7 +157,7 @@ export function RunPicture() {
         className="hp-pic hp-plan"
         viewBox="0 0 300 118"
         role="img"
-        aria-label="The long run for each of fourteen weeks, rising from 3 miles to 13.1, with two easier weeks during the board fortnight"
+        aria-label="The long run for each of fourteen weeks, rising from 3 miles to 13.1, with two lighter weeks around a work trip abroad"
       >
         {LONG_RUNS.map((miles, i) => {
           const height = Math.round((miles / 13.1) * 74);
