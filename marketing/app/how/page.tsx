@@ -9,8 +9,8 @@ export const metadata = {
 const STEPS = [
   {
     num: '1',
-    title: 'You talk. It files.',
-    body: "Say it, type it, photograph it — the plumber's quote, \"we're out of cumin,\" a half-idea for the thing you're building on the side. Each lands in the world it belongs to, and new topics open their own space without being asked. Capture is instant; filing is Memu's job now, not yours.",
+    title: 'You hand it over. It does the legwork.',
+    body: "Say it, type it, photograph it — the plumber's quote, \"we're out of cumin,\" a half-idea for the thing you're building on the side. Each lands in the world it belongs to, and Memu starts on it: comparing, drafting, filling the form. You still choose, pay and sign.",
   },
   {
     num: '2',
@@ -40,7 +40,7 @@ const STEPS = [
   {
     num: '7',
     title: 'Mornings start oriented.',
-    body: "The Brief: each world's one true page for today. Bins tonight, MOT Friday, the one thing the side project needs this week. Four worlds, one glance, nothing bleeding between them.",
+    body: "One page each morning: what needs you today, and what Memu has already got ready. Bins tonight, MOT Friday, the one thing the side project needs this week. Four worlds, one glance, nothing bleeding between them.",
   },
 ];
 
@@ -91,7 +91,7 @@ export default function HowPage() {
             And all of it stays private.
           </h2>
           <p className="prose-serif" style={{ fontSize: '1.25rem', marginTop: 24 }}>
-            Everything above happens behind the walls: identities swapped for labels before anything reaches an external model, every exchange receipted in the Ledger, every action shown. Proactive, never unsupervised — a chief of staff anticipates; it doesn&rsquo;t act behind your back.
+            Everything above happens behind the walls: names swapped for codes before anything reaches an AI company, and a record you can read of every word that left. Proactive, never unsupervised — Memu gets things ready before you ask. Anything that reaches another person goes on one sheet, and you sign it.
           </p>
           <div className="btn-group" style={{ justifyContent: 'center', marginTop: 36 }}>
             <Link href="/privacy" className="btn btn-secondary">

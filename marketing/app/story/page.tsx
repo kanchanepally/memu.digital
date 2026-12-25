@@ -45,7 +45,7 @@ export default function StoryPage() {
           </p>
 
           <p className="prose-serif" style={{ fontSize: '1.25rem', lineHeight: 1.7, marginTop: 28 }}>
-            So the aim sharpened: not an assistant for one person, but a memory for the household. Rhythms, so the recurring things are carried by the system instead of a spouse. Spaces that file themselves, so nobody is the filing. A Brief each morning that we both wake up to — the same page, at last. The goal was never to help the one who remembers do it faster. It&rsquo;s that no one person has to be the family&rsquo;s memory — and no company gets to be it either.
+            So the aim sharpened: not one more thing to ask, but something that remembers for all of us, and gets things done. Rhythms, so the recurring things are carried by the system instead of a spouse. Spaces that file themselves, so nobody is the filing. A Brief each morning that we both wake up to — the same page, at last. The goal was never to help the one who remembers do it faster. It&rsquo;s that no one person has to be the family&rsquo;s memory — and no company gets to be it either.
           </p>
 
           <p className="prose-serif" style={{ fontSize: '1.25rem', lineHeight: 1.7, marginTop: 28 }}>

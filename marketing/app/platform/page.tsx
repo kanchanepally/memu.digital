@@ -7,10 +7,10 @@ export const metadata = {
 };
 
 const WORLDS = [
-  { title: 'Your household', body: 'Shared logistics, each member\'s private space, children with guardrails. Where Memu was born.', mark: MarkFamily },
-  { title: 'Your work', body: "What you're tracking, what you can't drop, the thinking you don't want sitting in a general chatbot under your name.", mark: MarkEngine },
-  { title: 'A venture', body: "A company you're building, with its own pursuits inside it.", mark: MarkGarden },
-  { title: 'A research project', body: 'Fieldwork, interviews, analysis, with participant identities protected by architecture, not by promise.', mark: MarkSpace },
+  { title: 'Home', body: 'Shared logistics, each member\'s private space, children with guardrails. Where Memu was born.', mark: MarkFamily },
+  { title: 'Work', body: "What you're tracking, what you can't drop, the thinking you don't want sitting in a general chatbot under your name.", mark: MarkEngine },
+  { title: "Dad's care", body: "A parent's health, shared with the brother and sister who help. Each of you sees the same page, and nobody outside it sees anything.", mark: MarkGarden },
+  { title: 'Writing', body: 'Interviews, notes and drafts, with the people in them kept as codes. Memu gathers and checks. The writing stays yours.', mark: MarkSpace },
 ];
 
 const INSIDE_PARTS = [
@@ -22,7 +22,7 @@ const INSIDE_PARTS = [
 ];
 
 const GLOSSARY = [
-  { term: 'World', desc: 'a walled part of your life: household, work, a venture, a research project' },
+  { term: 'World', desc: "a walled part of your life: home, work, a parent's care, your writing" },
   { term: 'Space', desc: 'a room inside a world' },
   { term: 'Pursuit', desc: 'something a world is driving, with a lifecycle' },
   { term: 'Rhythm', desc: 'anything that recurs, carried for you' },
@@ -47,7 +47,7 @@ export default function PlatformPage() {
             as your life has.
           </h1>
           <p className="hero-subtitle" style={{ maxWidth: 640, marginTop: 24, fontSize: '1.25rem' }}>
-            Most tools make you choose: an app for the family, another for work — each a separate pile, none aware they&rsquo;re all you. Memu is one engine you point at every part of your life.
+            Most tools make you choose: an app for the family, another for work — each a separate pile, none aware they&rsquo;re all you. Memu holds every part of your life, each kept its own, and brings whichever model you choose to it.
           </p>
           <div className="hero-mark">
             <MarkEngine size={220} color="var(--brand)" />
@@ -135,7 +135,7 @@ export default function PlatformPage() {
                 And <em>you</em> — across all of them.
               </h2>
               <p className="prose-serif" style={{ fontSize: '1.1875rem' }}>
-                You own every world, so you — and only you — can ask Memu to look across them. Your true whole-life view, assembled the moment you ask, shown to you, never merged into a permanent pile and never visible to anyone else.
+                You own every world, so you — and only you — see across them. All my worlds is that view: there when you ask, speaking up when something needs you, never merged into a permanent pile and never visible to anyone else.
               </p>
               <p className="prose-serif" style={{ fontSize: '1.375rem', color: 'var(--text)' }}>
                 One engine. Many worlds. <em>One owner who sees the whole.</em>

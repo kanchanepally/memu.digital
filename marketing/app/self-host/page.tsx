@@ -85,7 +85,7 @@ export default function SelfHostPage() {
             <em>Portability</em> is the point.
           </h2>
           <p className="prose-serif" style={{ fontSize: '1.25rem', marginBottom: 40 }}>
-            Wherever it runs, your understanding belongs to you and travels with you. When a family member starts a new chapter, their context goes with the person it belongs to. The intelligence is the engine; <strong>you own the understanding it built</strong>.
+            Wherever it runs, your understanding belongs to you and travels with you. When a family member starts a new chapter, their context goes with the person it belongs to. The model is rented, and you can swap it any time. <strong>What Memu knows about your life is yours</strong>.
           </p>
         </div>
       </section>
