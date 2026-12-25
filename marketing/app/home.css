@@ -52,7 +52,7 @@
   .hp *, .hp *::before, .hp *::after { animation: none !important; transition: none !important; }
 }
 
-/* ─── Hero: headline and choices on the left, the screen on the right ─── */
+/* ─── Hero: headline and the six moments of a day on the left, the screen on the right ─── */
 .hp-lead {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 400px);

@@ -162,7 +162,8 @@ type Wish = 'play' | 'pause';
 interface Play {
   turn: number;       // goes up each time the phone shows a new screen
   moment: number;     // 0 is the start screen; 1 to 6 are the scenes, in the day's order
-  part: number;       // in a scene: 0 only what Memu noticed; 1 what it made; then one more for each thing it knew; last, what comes back.
+  part: number;       // in a scene: 0 only what Memu noticed; 1 what it made, under that; 2 the screen moves down to show all of what it made;
+                      // then one more for each thing it knew; last, what comes back.
                       // on the start screen: 0 as it opens; 1 scrolled to its end, if it is longer than the phone
   tapped: boolean;    // the scene's own button has been pressed
   wish: Wish | null;  // what the visitor asked for. null: nothing yet, so it plays unless they prefer no motion
@@ -178,7 +179,7 @@ type Move =
 const START: Play = { turn: 0, moment: 0, part: 0, tapped: false, wish: null };
 
 const sceneAt = (moment: number): Scene | null => (moment > 0 ? SCENES[ORDER[moment - 1]] : null);
-const lastPart = (scene: Scene | null) => (scene ? 2 + scene.knows.length : 1);
+const lastPart = (scene: Scene | null) => (scene ? 3 + scene.knows.length : 1);
 
 function move(play: Play, m: Move): Play {
   switch (m.type) {
@@ -207,8 +208,9 @@ function stay(play: Play): number {
   const scene = sceneAt(play.moment);
   if (!scene) return play.part === 0 ? 1100 : 2400;   // the start screen: three and a half seconds in all, most of it at its end
   const last = lastPart(scene);
-  if (play.part === 0) return 1900;                    // what Memu noticed, by itself: it is the first thing to scroll away
-  if (play.part === 1) return 1250;                    // a look at the picture, which stays in view as the next parts arrive
+  if (play.part === 0) return 450;                     // what Memu noticed; what it made follows at once
+  if (play.part === 1) return 1450;                    // the two are read together, Memu's words still at the top
+  if (play.part === 2) return 1250;                    // the screen has moved down, if it had to: a look at all of what it made
   if (play.part < last - 1) return 400;                // between the things it knew
   if (play.part === last - 1) return 450;              // then what comes back
   return 2500;                                         // the finished scene, held to be read
@@ -476,8 +478,9 @@ export function HandOver({ children }: { children: ReactNode }) {
                   <p className="hp-noticed">{scene.noticed}</p>
                   <p className="hp-cap">{scene.source}</p>
 
+                  {/* What it made arrives under Memu's words. Only a moment later does the screen move down to show all of it. */}
                   {play.part >= 1 && (
-                    <div className="hp-panel hp-part" data-part>
+                    <div className="hp-panel hp-part" data-part={play.part >= 2 ? true : undefined}>
                       <p className="hp-label">Memu made this</p>
                       <scene.Picture />
                       {scene.asked && (
@@ -489,11 +492,11 @@ export function HandOver({ children }: { children: ReactNode }) {
                     </div>
                   )}
 
-                  {play.part >= 2 && (
+                  {play.part >= 3 && (
                     <>
                       <p className="hp-label hp-knows-label hp-part">It already knew</p>
                       <ul className="hp-rows">
-                        {scene.knows.slice(0, play.part - 1).map(([world, fact]) => (
+                        {scene.knows.slice(0, play.part - 2).map(([world, fact]) => (
                           <li key={fact} className="hp-part" data-part><WorldChip world={world} />{fact}</li>
                         ))}
                       </ul>
