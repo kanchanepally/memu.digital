@@ -95,7 +95,7 @@
    so a visitor sees it playing without scrolling far. The words and the moments are
    lifted out of their column so the screen can sit between them. */
 @media (max-width: 920px) {
-  .hp > .hero { padding-top: 48px; }
+  .hp > .hero { padding-top: 40px; }
   .hp-lead { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
   .hp-words { display: contents; }
   .hp-words > .badge { align-self: flex-start; }
@@ -107,8 +107,9 @@
 /* Beside the headline it starts 64px higher than the words, so that it and its buttons fit a laptop's window. */
 .hp-phone { display: grid; gap: 12px; width: 100%; max-width: 420px; justify-self: center; margin-top: -64px; }
 
+/* Under the lead on a phone it sits close, so that half of it is in the first view of a 390 by 844 screen and it plays there. */
 @media (max-width: 920px) {
-  .hp-phone { order: 1; align-self: center; margin: 20px 0 40px; }
+  .hp-phone { order: 1; align-self: center; margin: 0 0 40px; }
 }
 
 .hp-controls { display: flex; justify-content: center; gap: 8px; }

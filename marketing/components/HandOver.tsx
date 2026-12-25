@@ -205,10 +205,10 @@ function move(play: Play, m: Move): Play {
 // A scene takes just under seven seconds, and one whole day about 45.
 function stay(play: Play): number {
   const scene = sceneAt(play.moment);
-  if (!scene) return play.part === 0 ? 1400 : 2100;   // the start screen: three and a half seconds in all
+  if (!scene) return play.part === 0 ? 1100 : 2400;   // the start screen: three and a half seconds in all, most of it at its end
   const last = lastPart(scene);
-  if (play.part === 0) return 1500;                    // what Memu noticed, by itself
-  if (play.part === 1) return 1600;                    // a look at the picture
+  if (play.part === 0) return 1900;                    // what Memu noticed, by itself: it is the first thing to scroll away
+  if (play.part === 1) return 1250;                    // a look at the picture, which stays in view as the next parts arrive
   if (play.part < last - 1) return 400;                // between the things it knew
   if (play.part === last - 1) return 450;              // then what comes back
   return 2500;                                         // the finished scene, held to be read
@@ -244,7 +244,7 @@ function arrivedByKeyboard(el: Element): boolean {
 // ─── Scrolling inside the phone, never the page ───
 
 const EDGE = 20; // the room left under the newest part, the same as the padding at the foot of the screen
-const PULL = 10; // how firmly the screen is drawn to where it is going: it gets there in about half a second
+const PULL = 12; // how firmly the screen is drawn to where it is going: nine tenths of the way in a third of a second
 
 // How far down the phone's content an element starts.
 function topInside(box: HTMLElement, el: HTMLElement): number {
