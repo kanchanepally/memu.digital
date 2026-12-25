@@ -343,7 +343,7 @@ export function HandOver({ children }: { children: ReactNode }) {
 
   return (
     <div className="hp-lead">
-      <div>
+      <div className="hp-words">
         {children}
         <div className="eyebrow hp-picks-label" id="hp-picks-label">Hand Memu one of these</div>
         <div className="hp-picks" role="group" aria-labelledby="hp-picks-label">

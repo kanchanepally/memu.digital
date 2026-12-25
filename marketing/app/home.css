@@ -91,8 +91,16 @@
   color: var(--text-inverse);
 }
 
+/* On a phone the screen comes straight after the lead and before the six choices,
+   so a visitor sees it playing without scrolling far. The words and the choices are
+   lifted out of their column so the screen can sit between them. */
 @media (max-width: 920px) {
-  .hp-lead { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .hp > .hero { padding-top: 48px; }
+  .hp-lead { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .hp-words { display: contents; }
+  .hp-words > .badge { align-self: flex-start; }
+  .hp-picks-label { order: 2; }
+  .hp-picks { order: 3; }
 }
 
 /* ─── The phone: the screen, and under it the two buttons that play and pause it ─── */
@@ -100,7 +108,7 @@
 .hp-phone { display: grid; gap: 12px; width: 100%; max-width: 420px; justify-self: center; margin-top: -64px; }
 
 @media (max-width: 920px) {
-  .hp-phone { margin-top: 0; }
+  .hp-phone { order: 1; align-self: center; margin: 20px 0 40px; }
 }
 
 .hp-controls { display: flex; justify-content: center; gap: 8px; }
